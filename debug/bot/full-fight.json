@@ -1,0 +1,1169 @@
+{
+ "status": {
+  "vt": 1509,
+  "frames": 90529,
+  "ch": 5,
+  "lv": 12,
+  "scene": "Card",
+  "map": "spiritfoot",
+  "tile": "21,11",
+  "goal": "trig:spiritfoot:t:1",
+  "hp": "368/368",
+  "party": "jesus,andrew,peter,john",
+  "flags": 0,
+  "halted": "chapter 5 reached",
+  "errors": 0,
+  "battles": 14
+ },
+ "notes": [
+  {
+   "kind": "npc-blocked-now",
+   "msg": "thief at 36,9 (reachable if other people/actors moved away)",
+   "t": 3.7,
+   "map": "road",
+   "ch": 1,
+   "tile": "4,9"
+  },
+  {
+   "kind": "trigger-blocked-now",
+   "msg": "trigger thief (31,8 1x4) blocked by an actor for now",
+   "t": 3.7,
+   "map": "road",
+   "ch": 1,
+   "tile": "4,9"
+  },
+  {
+   "kind": "npc-blocked-now",
+   "msg": "thief at 36,9 (reachable if other people/actors moved away)",
+   "t": 4,
+   "map": "road",
+   "ch": 1,
+   "tile": "5,9"
+  },
+  {
+   "kind": "trigger-blocked-now",
+   "msg": "trigger thief (31,8 1x4) blocked by an actor for now",
+   "t": 4,
+   "map": "road",
+   "ch": 1,
+   "tile": "5,9"
+  },
+  {
+   "kind": "WALK-STUCK",
+   "msg": "cannot walk to 21,5 (heading to edge wrong2:e:0 tile 2,6); tile centre is free",
+   "t": 70,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "22,5 px=357.8,95.2 dir=left leftBlocked=true rightBlocked=false upBlocked=false downBlocked=false"
+  },
+  {
+   "kind": "WALK-STUCK",
+   "msg": "cannot walk to 21,5 (heading to edge wrong2:e:3 tile 1,5); tile centre is free",
+   "t": 72.6,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "22,5 px=357.8,95.2 dir=left leftBlocked=true rightBlocked=false upBlocked=false downBlocked=false"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "msg": "boatH at 40,20 cannot be talked to from any reachable tile",
+   "t": 1237.7,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "2,12"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "msg": "boatH at 40,20 cannot be talked to from any reachable tile",
+   "t": 1249.1,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "19,12"
+  },
+  {
+   "kind": "HALT",
+   "msg": "chapter 5 reached",
+   "t": 1498.6,
+   "map": "spiritfoot",
+   "ch": 5
+  }
+ ],
+ "report": {
+  "maps": {
+   "road": {
+    "visits": 2,
+    "talked": 14,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wrong1": {
+    "visits": 2,
+    "talked": 2,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wrong2": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 1,
+    "edges": 0
+   },
+   "roadb": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 0,
+    "edges": 0
+   },
+   "bethlehem": {
+    "visits": 1,
+    "talked": 13,
+    "trigs": 1,
+    "edges": 0
+   },
+   "house": {
+    "visits": 1,
+    "talked": 7,
+    "trigs": 1,
+    "edges": 0
+   },
+   "jordan": {
+    "visits": 1,
+    "talked": 22,
+    "trigs": 2,
+    "edges": 0
+   },
+   "wild": {
+    "visits": 1,
+    "talked": 8,
+    "trigs": 4,
+    "edges": 0
+   },
+   "wild10": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 2,
+    "edges": 0
+   },
+   "wild20": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 2,
+    "edges": 0
+   },
+   "wild30": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wild40": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 1,
+    "edges": 0
+   },
+   "galilee": {
+    "visits": 2,
+    "talked": 23,
+    "trigs": 3,
+    "edges": 0
+   },
+   "nazarethroad": {
+    "visits": 1,
+    "talked": 14,
+    "trigs": 2,
+    "edges": 0
+   },
+   "canaroad": {
+    "visits": 1,
+    "talked": 12,
+    "trigs": 0,
+    "edges": 0
+   },
+   "cana": {
+    "visits": 1,
+    "talked": 28,
+    "trigs": 1,
+    "edges": 0
+   },
+   "grainfields": {
+    "visits": 1,
+    "talked": 12,
+    "trigs": 1,
+    "edges": 0
+   },
+   "capernaum": {
+    "visits": 2,
+    "talked": 7,
+    "trigs": 2,
+    "edges": 0
+   },
+   "peterhouse": {
+    "visits": 1,
+    "talked": 8,
+    "trigs": 0,
+    "edges": 0
+   },
+   "gerasalanding": {
+    "visits": 1,
+    "talked": 9,
+    "trigs": 0,
+    "edges": 0
+   },
+   "gerasa": {
+    "visits": 1,
+    "talked": 5,
+    "trigs": 0,
+    "edges": 0
+   },
+   "capstreet": {
+    "visits": 2,
+    "talked": 12,
+    "trigs": 0,
+    "edges": 0
+   },
+   "jairushouse": {
+    "visits": 1,
+    "talked": 12,
+    "trigs": 0,
+    "edges": 0
+   },
+   "hillside": {
+    "visits": 1,
+    "talked": 87,
+    "trigs": 1,
+    "edges": 0
+   },
+   "gennesaret": {
+    "visits": 1,
+    "talked": 23,
+    "trigs": 0,
+    "edges": 0
+   },
+   "northroad": {
+    "visits": 1,
+    "talked": 12,
+    "trigs": 0,
+    "edges": 0
+   },
+   "caesarea": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 0,
+    "edges": 0
+   },
+   "hermon": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 0,
+    "edges": 0
+   },
+   "spiritfoot": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 0,
+    "edges": 0
+   }
+  },
+  "battles": [
+   {
+    "id": "thief",
+    "name": "Road Thief",
+    "ch": 1,
+    "map": "road",
+    "party": [
+     "joseph",
+     "mary"
+    ],
+    "lv": 1,
+    "hpStart": 56,
+    "hpMax": 56,
+    "t0": 16.6,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 43.449999999999406,
+    "hpEnd": 66,
+    "mercy": 0
+   },
+   {
+    "id": "wolf",
+    "name": "Lost Wolf Pup",
+    "ch": 1,
+    "map": "bethlehem",
+    "party": [
+     "joseph",
+     "mary"
+    ],
+    "lv": 2,
+    "hpStart": 66,
+    "hpMax": 66,
+    "t0": 138.9,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 154.13333333333517,
+    "hpEnd": 76,
+    "mercy": 0
+   },
+   {
+    "id": "herod",
+    "name": "Herod, in the Nightmare",
+    "ch": 1,
+    "map": "house",
+    "party": [
+     "joseph",
+     "mary",
+     "ezra",
+     "balthazar"
+    ],
+    "lv": 3,
+    "hpStart": 138,
+    "hpMax": 138,
+    "t0": 174.9,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 6,
+    "tEnd": 272.13333333328393,
+    "hpEnd": 133,
+    "mercy": 0
+   },
+   {
+    "id": "pharisee",
+    "name": "Inspector of the Law",
+    "ch": 2,
+    "map": "jordan",
+    "party": [
+     "jesus"
+    ],
+    "lv": 1,
+    "hpStart": 40,
+    "hpMax": 40,
+    "t0": 303.4,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 3,
+    "tEnd": 336.93333333335937,
+    "hpEnd": 46,
+    "mercy": 0
+   },
+   {
+    "id": "pelican",
+    "name": "Greedy Pelican",
+    "ch": 2,
+    "map": "jordan",
+    "party": [
+     "jesus",
+     "andrew",
+     "john"
+    ],
+    "lv": 2,
+    "hpStart": 122,
+    "hpMax": 122,
+    "t0": 391.8,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 411.38333333344605,
+    "hpEnd": 128,
+    "mercy": 0
+   },
+   {
+    "id": "jackal",
+    "name": "Hungry Jackal",
+    "ch": 2,
+    "map": "wild",
+    "party": [
+     "jesus",
+     "andrew",
+     "john",
+     "peter"
+    ],
+    "lv": 3,
+    "hpStart": 176,
+    "hpMax": 176,
+    "t0": 433.7,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 457.0666666668326,
+    "hpEnd": 176,
+    "mercy": 0
+   },
+   {
+    "id": "scorpion",
+    "name": "Desert Scorpion",
+    "ch": 2,
+    "map": "wild10",
+    "party": [
+     "jesus"
+    ],
+    "lv": 4,
+    "hpStart": 56,
+    "hpMax": 58,
+    "t0": 475.3,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 488.68333333353604,
+    "hpEnd": 56,
+    "mercy": 0
+   },
+   {
+    "id": "satan",
+    "name": "The Tempter",
+    "ch": 2,
+    "map": "wild40",
+    "party": [
+     "jesus"
+    ],
+    "lv": 4,
+    "hpStart": 58,
+    "hpMax": 58,
+    "t0": 520.1,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 8,
+    "tEnd": 601.9666666667299,
+    "hpEnd": 64,
+    "mercy": 0
+   },
+   {
+    "id": "hometown",
+    "name": "Hometown Crowd",
+    "ch": 3,
+    "map": "nazarethroad",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 5,
+    "hpStart": 214,
+    "hpMax": 214,
+    "t0": 663.7,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 698.7666666665045,
+    "hpEnd": 225,
+    "mercy": 0
+   },
+   {
+    "id": "guest",
+    "name": "Very Happy Guest",
+    "ch": 3,
+    "map": "cana",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 6,
+    "hpStart": 236,
+    "hpMax": 236,
+    "t0": 778.4,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 814.5666666662349,
+    "hpEnd": 258,
+    "mercy": 0
+   },
+   {
+    "id": "scribe",
+    "name": "Teacher of the Law",
+    "ch": 3,
+    "map": "peterhouse",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 7,
+    "hpStart": 258,
+    "hpMax": 258,
+    "t0": 875,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 911.0166666660105,
+    "hpEnd": 264,
+    "mercy": 0
+   },
+   {
+    "id": "storm",
+    "name": "The Great Storm",
+    "ch": 3,
+    "map": "capernaum",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 7,
+    "hpStart": 264,
+    "hpMax": 264,
+    "t0": 936.6,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 8,
+    "tEnd": 1050.2166666656976,
+    "hpEnd": 248,
+    "mercy": 0
+   },
+   {
+    "id": "legion",
+    "name": "Legion",
+    "ch": 4,
+    "map": "gerasa",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 9,
+    "hpStart": 308,
+    "hpMax": 308,
+    "t0": 1079.1,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 6,
+    "tEnd": 1177.5833333329574,
+    "hpEnd": 314,
+    "mercy": 0
+   },
+   {
+    "id": "spirit",
+    "name": "The Silent Spirit",
+    "ch": 4,
+    "map": "spiritfoot",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 10,
+    "hpStart": 330,
+    "hpMax": 330,
+    "t0": 1399.7,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 6,
+    "tEnd": 1497.3166666677796,
+    "hpEnd": 268,
+    "mercy": 0
+   }
+  ],
+  "choices": [
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 2
+   },
+   {
+    "map": "house",
+    "q": "* Sleep now?",
+    "opts": [
+     "Yes",
+     "Not yet"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "jordan",
+    "q": "",
+    "opts": [
+     "“Prepare the way of the Lord, make straight paths for him.”",
+     "“Let it be so now; it is proper to do this to fulfill all righteousness.”",
+     "“Blessed are those who have not seen and yet have believed.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "jordan",
+    "q": "",
+    "opts": [
+     "“Prepare the way of the Lord, make straight paths for him.”",
+     "“Let it be so now; it is proper to do this to fulfill all righteousness.”",
+     "“Blessed are those who have not seen and yet have believed.”"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 2
+   },
+   {
+    "map": "capernaum",
+    "q": "",
+    "opts": [
+     "“Blessed are those who have not seen and yet have believed.”",
+     "“I do believe; help me overcome my unbelief!”",
+     "“Truly I tell you, I have not found anyone in Israel with such great faith.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "hillside",
+    "q": "",
+    "opts": [
+     "“Here is a boy with five small barley loaves and two fish.”",
+     "“I am the bread of life. Whoever comes to me will never go hungry.”",
+     "“This is my body, given for you.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "caesarea",
+    "q": "* Peter answers...",
+    "opts": [
+     "“A very good carpenter.”",
+     "“A prophet, like the others.”",
+     "“You are the Messiah, the Son of the living God.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "caesarea",
+    "q": "* Peter answers...",
+    "opts": [
+     "“A very good carpenter.”",
+     "“A prophet, like the others.”",
+     "“You are the Messiah, the Son of the living God.”"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "caesarea",
+    "q": "* Peter answers...",
+    "opts": [
+     "“A very good carpenter.”",
+     "“A prophet, like the others.”",
+     "“You are the Messiah, the Son of the living God.”"
+    ],
+    "pick": 2
+   }
+  ],
+  "minis": [
+   {
+    "kind": "DashGame",
+    "ch": 1,
+    "map": "house",
+    "t0": 273.2,
+    "plays": 0,
+    "res": "{\"lives\":1}"
+   },
+   {
+    "kind": "LocustGame",
+    "ch": 2,
+    "map": "jordan",
+    "t0": 356,
+    "plays": 0,
+    "res": "{\"score\":20}"
+   },
+   {
+    "kind": "WineGame",
+    "ch": 3,
+    "map": "cana",
+    "t0": 752.9,
+    "plays": 0,
+    "res": "{\"served\":8,\"spills\":0}"
+   },
+   {
+    "kind": "BalanceGame",
+    "ch": 4,
+    "map": "sea",
+    "t0": 1299.8,
+    "plays": 0,
+    "res": "{\"falls\":0}"
+   }
+  ],
+  "chapters": {
+   "1": {
+    "t": 0.1,
+    "lv": 1
+   },
+   "2": {
+    "t": 299.9,
+    "lv": 1
+   },
+   "3": {
+    "t": 603.8,
+    "lv": 5
+   },
+   "4": {
+    "t": 1051.7,
+    "lv": 9
+   },
+   "5": {
+    "t": 1498.6,
+    "lv": 12
+   }
+  },
+  "loops": [],
+  "talks": {
+   "road": [
+    "bush",
+    "sign",
+    "lm_fold2",
+    "lm_bigtree1",
+    "donkey",
+    "donkey",
+    "lm_bigtree1",
+    "lm_fold2",
+    "sign",
+    "bush",
+    "bush",
+    "sign",
+    "lm_fold2",
+    "lm_bigtree1"
+   ],
+   "wrong1": [
+    "ang1",
+    "ang1"
+   ],
+   "wrong2": [
+    "ang2"
+   ],
+   "roadb": [
+    "olive1"
+   ],
+   "bethlehem": [
+    "clerk",
+    "w2",
+    "kid",
+    "w1",
+    "door2n",
+    "w1",
+    "kid",
+    "inn1n",
+    "kid",
+    "w1",
+    "door2n",
+    "sold",
+    "stableSign"
+   ],
+   "house": [
+    "hostess",
+    "shelf",
+    "fireH",
+    "table",
+    "jar1",
+    "jar2",
+    "host"
+   ],
+   "jordan": [
+    "wom",
+    "tax",
+    "johnN",
+    "andrewN",
+    "sold",
+    "pilgrim",
+    "gq_jordan",
+    "fireJ",
+    "lm_bigtree1",
+    "baptist",
+    "sold",
+    "pilgrim",
+    "gq_jordan",
+    "pilgrim",
+    "sold",
+    "baptist",
+    "baptist",
+    "tax",
+    "wom",
+    "fireJ",
+    "lm_bigtree1",
+    "gq_jordan"
+   ],
+   "wild": [
+    "gg_hermit",
+    "waitA",
+    "waitJ",
+    "waitP",
+    "gg_hermit",
+    "lm_bigrock2",
+    "lm_bigrock1",
+    "lm_bigrock3"
+   ],
+   "galilee": [
+    "fireG",
+    "jamesN",
+    "lm_netrack1",
+    "gq_galilee",
+    "lm_bigtree0",
+    "gq_galilee",
+    "lm_netrack1",
+    "jamesN",
+    "boat",
+    "lm_netrack1",
+    "boat2",
+    "vil1",
+    "lm_bigtree0",
+    "gq_galilee",
+    "lm_bigtree0",
+    "vil1",
+    "boat2",
+    "boat",
+    "fireG",
+    "fireG",
+    "boat",
+    "boat2",
+    "vil1"
+   ],
+   "nazarethroad": [
+    "signN",
+    "signB",
+    "signN",
+    "lm_fold1",
+    "nb2",
+    "nb1",
+    "nb3",
+    "lm_bigolive0",
+    "goatN",
+    "nb2",
+    "lm_fold1",
+    "signN",
+    "signB",
+    "nb4"
+   ],
+   "canaroad": [
+    "woman2",
+    "lm_well0",
+    "lm_bigolive1",
+    "shepR",
+    "donkeyR",
+    "jarR1",
+    "winesell",
+    "gR1",
+    "gR2",
+    "gR3",
+    "signC",
+    "lm_watchtower2"
+   ],
+   "cana": [
+    "srv1",
+    "dance2",
+    "dance1",
+    "marymom",
+    "g1",
+    "chat1",
+    "chat2",
+    "jar3",
+    "gt4",
+    "gt_s1",
+    "groom",
+    "gt3",
+    "bride",
+    "jar2",
+    "gt2",
+    "gt_s0",
+    "jar1",
+    "gt0",
+    "gt1",
+    "gt5",
+    "gt6",
+    "gt7",
+    "srv2",
+    "carrier",
+    "dance3",
+    "steward",
+    "lm_bigtree1",
+    "lm_jars60"
+   ],
+   "grainfields": [
+    "pluckA",
+    "pluckP",
+    "farmer",
+    "lm_watchtower0",
+    "lm_watchtower0",
+    "scare",
+    "pharG2",
+    "pharG1",
+    "signG",
+    "farmer",
+    "pluckP",
+    "pluckA"
+   ],
+   "capernaum": [
+    "fireCa",
+    "owner",
+    "cr2",
+    "cr1",
+    "fireCa",
+    "gq_capernaum",
+    "booth"
+   ],
+   "peterhouse": [
+    "goatP",
+    "tableP",
+    "mil",
+    "bedP",
+    "shelf",
+    "fireP",
+    "jarP1",
+    "jarP2"
+   ],
+   "gerasalanding": [
+    "fireL",
+    "boyL",
+    "signL",
+    "swineL",
+    "pigL",
+    "lm_netrack0",
+    "ferry",
+    "fisherG",
+    "boatL"
+   ],
+   "gerasa": [
+    "watcher1",
+    "watcher2",
+    "signT",
+    "lm_bigrock1",
+    "chain3"
+   ],
+   "capstreet": [
+    "cr0",
+    "mourn1",
+    "mourn2",
+    "flute",
+    "cr5",
+    "cr4",
+    "physician",
+    "cr3",
+    "cr2",
+    "cr1",
+    "signJ",
+    "boatJ"
+   ],
+   "jairushouse": [
+    "mourn5",
+    "flute2",
+    "tableJ",
+    "mourn3",
+    "mourn4",
+    "shelfJ",
+    "jairusH",
+    "mother",
+    "bedJ",
+    "shelfJ2",
+    "girl",
+    "fireJ"
+   ],
+   "hillside": [
+    "vendor",
+    "sit3",
+    "sit0",
+    "sit1",
+    "sit2",
+    "sit5",
+    "sit9",
+    "sit6",
+    "sit7",
+    "sit8",
+    "sit11",
+    "sit15",
+    "sit12",
+    "sit13",
+    "sit14",
+    "sit17",
+    "sit38",
+    "sit37",
+    "sit36",
+    "sit39",
+    "sit35",
+    "sit32",
+    "sit31",
+    "sit30",
+    "sit33",
+    "sit29",
+    "sit26",
+    "sit25",
+    "sit24",
+    "sit27",
+    "sit28",
+    "fireH",
+    "sit34",
+    "sit40",
+    "sit41",
+    "sit45",
+    "sit42",
+    "sit43",
+    "sit44",
+    "gq_hillside",
+    "boyN",
+    "lm_preach0",
+    "bk11",
+    "sit16",
+    "sit15",
+    "sit17",
+    "sit14",
+    "sit13",
+    "sit12",
+    "sit8",
+    "sit7",
+    "sit6",
+    "sit9",
+    "sit5",
+    "sit2",
+    "sit1",
+    "sit0",
+    "sit3",
+    "sit4",
+    "bk0",
+    "bk1",
+    "bk2",
+    "bk3",
+    "bk4",
+    "bk5",
+    "bk6",
+    "sit10",
+    "sit11",
+    "bk7",
+    "bk8",
+    "bk9",
+    "bk10",
+    "sit21",
+    "sit18",
+    "sit19",
+    "sit20",
+    "sit23",
+    "sit22",
+    "sit48",
+    "sit49",
+    "sit50",
+    "sit53",
+    "sit52",
+    "sit51",
+    "sit47",
+    "sit46",
+    "signH"
+   ],
+   "gennesaret": [
+    "matG4",
+    "sickG4",
+    "runner",
+    "sickG0",
+    "matG0",
+    "matG1",
+    "sickG1",
+    "matG2",
+    "sickG2",
+    "matG3",
+    "sickG3",
+    "queue",
+    "lm_netrack0",
+    "followed",
+    "mum",
+    "sickG6",
+    "matG6",
+    "matG7",
+    "sickG7",
+    "signN",
+    "sickG5",
+    "matG5",
+    "boatG"
+   ],
+   "northroad": [
+    "fireR",
+    "blind",
+    "signR",
+    "soldierR",
+    "lm_bigtree0",
+    "camelR",
+    "merch",
+    "baker",
+    "sh2",
+    "shepN",
+    "sh3",
+    "sh1"
+   ],
+   "caesarea": [
+    "fireC"
+   ],
+   "spiritfoot": [
+    "signF"
+   ]
+  }
+ },
+ "errors": [],
+ "why": "chapter 5 reached",
+ "args": {
+  "jump": "ch1",
+  "stop": "5",
+  "timeout": "1800",
+  "out": "debug/bot/full-fight.json"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "status": {
+  "vt": 65,
+  "frames": 3878,
+  "ch": 3,
+  "lv": 5,
+  "scene": "Card",
+  "map": "wild",
+  "tile": "11,11",
+  "goal": "trig:wild40:t:2",
+  "hp": "220/220",
+  "party": "jesus,andrew,peter,john",
+  "flags": 0,
+  "halted": "chapter 3 reached",
+  "errors": 0,
+  "battles": 1
+ },
+ "notes": [
+  {
+   "kind": "HALT",
+   "msg": "chapter 3 reached",
+   "t": 54.8,
+   "map": "wild",
+   "ch": 3
+  }
+ ],
+ "report": {
+  "maps": {
+   "wild40": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 1,
+    "edges": 0
+   }
+  },
+  "battles": [
+   {
+    "id": "satan",
+    "name": "The Tempter",
+    "ch": 2,
+    "map": "wild40",
+    "party": [
+     "jesus"
+    ],
+    "lv": 5,
+    "hpStart": 64,
+    "hpMax": 64,
+    "t0": 9.7,
+    "result": "spare",
+    "policy": "mercy",
+    "boss": true,
+    "turns": 5,
+    "tEnd": 52.933333333331355,
+    "hpEnd": 52,
+    "mercy": 100
+   }
+  ],
+  "choices": [],
+  "minis": [],
+  "chapters": {
+   "2": {
+    "t": 1.4,
+    "lv": 5
+   },
+   "3": {
+    "t": 54.8,
+    "lv": 5
+   }
+  },
+  "loops": [],
+  "talks": {}
+ },
+ "errors": [],
+ "why": "chapter 3 reached",
+ "args": {
+  "jump": "satan",
+  "lv": "5",
+  "stop": "3",
+  "timeout": "300",
+  "policy": "mercy",
+  "out": "debug/bot/satan-mercy.json"
+ }
+}

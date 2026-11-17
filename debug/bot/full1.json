@@ -1,0 +1,434 @@
+{
+ "status": {
+  "vt": 881,
+  "frames": 52873,
+  "ch": 2,
+  "lv": 3,
+  "scene": "Dialog",
+  "map": "wild",
+  "tile": "0,11",
+  "goal": "trig:wild:t:3",
+  "hp": "176/176",
+  "party": "jesus,andrew,john,peter",
+  "flags": 6,
+  "halted": "no progress for 420s",
+  "errors": 0,
+  "battles": 5
+ },
+ "notes": [
+  {
+   "kind": "npc-blocked-now",
+   "msg": "thief at 36,9 (reachable if other people/actors moved away)",
+   "t": 10.6,
+   "map": "road",
+   "ch": 1,
+   "tile": "4,9"
+  },
+  {
+   "kind": "trigger-blocked-now",
+   "msg": "trigger thief (31,8 1x4) blocked by an actor for now",
+   "t": 10.6,
+   "map": "road",
+   "ch": 1,
+   "tile": "4,9"
+  },
+  {
+   "kind": "npc-blocked-now",
+   "msg": "thief at 36,9 (reachable if other people/actors moved away)",
+   "t": 10.9,
+   "map": "road",
+   "ch": 1,
+   "tile": "5,9"
+  },
+  {
+   "kind": "trigger-blocked-now",
+   "msg": "trigger thief (31,8 1x4) blocked by an actor for now",
+   "t": 10.9,
+   "map": "road",
+   "ch": 1,
+   "tile": "5,9"
+  },
+  {
+   "kind": "WALK-STUCK",
+   "msg": "cannot walk to 21,5 (heading to edge wrong2:e:0 tile 2,6); tile centre is free",
+   "t": 77.6,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "22,5",
+   "px": 357.3,
+   "py": 96.2
+  },
+  {
+   "kind": "WALK-STUCK",
+   "msg": "cannot walk to 21,5 (heading to edge wrong2:e:3 tile 1,5); tile centre is free",
+   "t": 80.2,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "22,5",
+   "px": 357.3,
+   "py": 96.2
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"Not yet. The wilderness awaits.\"",
+   "t": 461.8,
+   "map": "wild",
+   "ch": 2,
+   "tile": "0,11"
+  },
+  {
+   "kind": "HALT",
+   "msg": "no progress for 420s",
+   "t": 877,
+   "map": "wild",
+   "ch": 2
+  }
+ ],
+ "report": {
+  "maps": {
+   "road": {
+    "visits": 2,
+    "talked": 14,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wrong1": {
+    "visits": 2,
+    "talked": 2,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wrong2": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 1,
+    "edges": 0
+   },
+   "roadb": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 0,
+    "edges": 0
+   },
+   "bethlehem": {
+    "visits": 1,
+    "talked": 13,
+    "trigs": 1,
+    "edges": 0
+   },
+   "house": {
+    "visits": 1,
+    "talked": 7,
+    "trigs": 1,
+    "edges": 0
+   },
+   "jordan": {
+    "visits": 1,
+    "talked": 24,
+    "trigs": 2,
+    "edges": 0
+   },
+   "wild": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 0,
+    "edges": 0
+   }
+  },
+  "battles": [
+   {
+    "id": "thief",
+    "name": "Road Thief",
+    "ch": 1,
+    "map": "road",
+    "party": [
+     "joseph",
+     "mary"
+    ],
+    "lv": 1,
+    "hpStart": 56,
+    "hpMax": 56,
+    "t0": 23.6,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 50.43333333333172,
+    "hpEnd": 66,
+    "mercy": 0
+   },
+   {
+    "id": "wolf",
+    "name": "Lost Wolf Pup",
+    "ch": 1,
+    "map": "bethlehem",
+    "party": [
+     "joseph",
+     "mary"
+    ],
+    "lv": 2,
+    "hpStart": 66,
+    "hpMax": 66,
+    "t0": 146.6,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 161.78333333333072,
+    "hpEnd": 76,
+    "mercy": 0
+   },
+   {
+    "id": "herod",
+    "name": "Herod, in the Nightmare",
+    "ch": 1,
+    "map": "house",
+    "party": [
+     "joseph",
+     "mary",
+     "ezra",
+     "balthazar"
+    ],
+    "lv": 3,
+    "hpStart": 138,
+    "hpMax": 138,
+    "t0": 182.5,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 6,
+    "tEnd": 279.6333333332927,
+    "hpEnd": 113,
+    "mercy": 0
+   },
+   {
+    "id": "pharisee",
+    "name": "Inspector of the Law",
+    "ch": 2,
+    "map": "jordan",
+    "party": [
+     "jesus"
+    ],
+    "lv": 1,
+    "hpStart": 40,
+    "hpMax": 40,
+    "t0": 330.6,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 3,
+    "tEnd": 364.1333333333911,
+    "hpEnd": 46,
+    "mercy": 0
+   },
+   {
+    "id": "pelican",
+    "name": "Greedy Pelican",
+    "ch": 2,
+    "map": "jordan",
+    "party": [
+     "jesus",
+     "andrew",
+     "john"
+    ],
+    "lv": 2,
+    "hpStart": 122,
+    "hpMax": 122,
+    "t0": 419.3,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 438.81666666681133,
+    "hpEnd": 128,
+    "mercy": 0
+   }
+  ],
+  "choices": [
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 2
+   },
+   {
+    "map": "house",
+    "q": "* Sleep now?",
+    "opts": [
+     "Yes",
+     "Not yet"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "jordan",
+    "q": "",
+    "opts": [
+     "“Prepare the way of the Lord, make straight paths for him.”",
+     "“Let it be so now; it is proper to do this to fulfill all righteousness.”",
+     "“Blessed are those who have not seen and yet have believed.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "jordan",
+    "q": "",
+    "opts": [
+     "“Prepare the way of the Lord, make straight paths for him.”",
+     "“Let it be so now; it is proper to do this to fulfill all righteousness.”",
+     "“Blessed are those who have not seen and yet have believed.”"
+    ],
+    "pick": 1
+   }
+  ],
+  "minis": [
+   {
+    "kind": "DashGame",
+    "ch": 1,
+    "map": "house",
+    "t0": 280.7,
+    "plays": 0,
+    "res": "{\"lives\":2}"
+   },
+   {
+    "kind": "LocustGame",
+    "ch": 2,
+    "map": "jordan",
+    "t0": 383.4,
+    "plays": 0,
+    "res": "{\"score\":20}"
+   }
+  ],
+  "chapters": {
+   "1": {
+    "t": 7.2,
+    "lv": 1
+   },
+   "2": {
+    "t": 327.1,
+    "lv": 1
+   }
+  },
+  "loops": [
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"Not yet. The wilderness awaits.\"",
+    "t": 461.8,
+    "map": "wild",
+    "ch": 2,
+    "tile": "0,11"
+   }
+  ],
+  "talks": {
+   "road": [
+    "bush",
+    "sign",
+    "lm_fold2",
+    "lm_bigtree1",
+    "donkey",
+    "donkey",
+    "lm_bigtree1",
+    "lm_fold2",
+    "sign",
+    "bush",
+    "bush",
+    "sign",
+    "lm_fold2",
+    "lm_bigtree1"
+   ],
+   "wrong1": [
+    "ang1",
+    "ang1"
+   ],
+   "wrong2": [
+    "ang2"
+   ],
+   "roadb": [
+    "olive1"
+   ],
+   "bethlehem": [
+    "clerk",
+    "w2",
+    "kid",
+    "w1",
+    "door2n",
+    "w1",
+    "kid",
+    "inn1n",
+    "kid",
+    "w1",
+    "door2n",
+    "sold",
+    "stableSign"
+   ],
+   "house": [
+    "hostess",
+    "shelf",
+    "fireH",
+    "table",
+    "jar1",
+    "jar2",
+    "host"
+   ],
+   "jordan": [
+    "wom",
+    "tax",
+    "johnN",
+    "andrewN",
+    "sold",
+    "pilgrim",
+    "gq_jordan",
+    "fireJ",
+    "lm_bigtree1",
+    "baptist",
+    "sold",
+    "pilgrim",
+    "gq_jordan",
+    "pilgrim",
+    "sold",
+    "baptist",
+    "baptist",
+    "sold",
+    "pilgrim",
+    "gq_jordan",
+    "tax",
+    "wom",
+    "fireJ",
+    "lm_bigtree1"
+   ]
+  }
+ },
+ "errors": [],
+ "why": "no progress for 420s",
+ "args": {
+  "jump": "ch1",
+  "stop": "5",
+  "timeout": "900",
+  "out": "debug/bot/full1.json",
+  "shot": "debug/bot/full1.png"
+ }
+}

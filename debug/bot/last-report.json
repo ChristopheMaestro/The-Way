@@ -1,0 +1,316 @@
+{
+ "status": {
+  "vt": 321,
+  "frames": 19242,
+  "ch": 2,
+  "lv": 1,
+  "scene": "Card",
+  "map": "house",
+  "tile": "12,4",
+  "goal": "npc:house:n:bed",
+  "hp": "40/40",
+  "party": "jesus",
+  "flags": 0,
+  "halted": "chapter 2 reached",
+  "errors": 0,
+  "battles": 3
+ },
+ "notes": [
+  {
+   "kind": "npc-unreachable",
+   "msg": "cannot get next to thief at 36,9",
+   "t": 5.6,
+   "map": "road",
+   "ch": 1,
+   "tile": "4,9"
+  },
+  {
+   "kind": "trigger-unreachable",
+   "msg": "trigger thief (31,8 1x4) cannot be reached",
+   "t": 5.6,
+   "map": "road",
+   "ch": 1,
+   "tile": "4,9"
+  },
+  {
+   "kind": "trigger-no-fire",
+   "msg": "stood in trigger road:t:1 (id thief) and no script started (if=false)",
+   "t": 46.5,
+   "map": "road",
+   "ch": 1,
+   "tile": "31,9"
+  },
+  {
+   "kind": "trigger-no-fire",
+   "msg": "stood in trigger wrong1:t:2 (id ang1t) and no script started (if=false)",
+   "t": 61.2,
+   "map": "wrong1",
+   "ch": 1,
+   "tile": "25,7"
+  },
+  {
+   "kind": "trigger-no-fire",
+   "msg": "stood in trigger wrong2:t:2 (id ang2t) and no script started (if=false)",
+   "t": 68.8,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "25,7"
+  },
+  {
+   "kind": "WALK-STUCK",
+   "msg": "cannot walk to 21,5 (heading to edge wrong2:e:0 tile 2,6)",
+   "t": 72.6,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "22,5",
+   "px": 357.3,
+   "py": 96.2
+  },
+  {
+   "kind": "WALK-STUCK",
+   "msg": "cannot walk to 21,5 (heading to edge wrong2:e:3 tile 1,5)",
+   "t": 75.1,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "22,5",
+   "px": 357.3,
+   "py": 96.2
+  },
+  {
+   "kind": "HALT",
+   "msg": "chapter 2 reached",
+   "t": 309.9,
+   "map": "house",
+   "ch": 2
+  }
+ ],
+ "report": {
+  "maps": {
+   "road": {
+    "visits": 2,
+    "talked": 14,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wrong1": {
+    "visits": 2,
+    "talked": 2,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wrong2": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 1,
+    "edges": 0
+   },
+   "roadb": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 0,
+    "edges": 0
+   },
+   "bethlehem": {
+    "visits": 1,
+    "talked": 13,
+    "trigs": 1,
+    "edges": 0
+   },
+   "house": {
+    "visits": 1,
+    "talked": 7,
+    "trigs": 1,
+    "edges": 0
+   }
+  },
+  "battles": [
+   {
+    "id": "thief",
+    "name": "Road Thief",
+    "ch": 1,
+    "map": "road",
+    "party": [
+     "joseph",
+     "mary"
+    ],
+    "lv": 1,
+    "hpStart": 56,
+    "hpMax": 56,
+    "t0": 18.6,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 45.38333333333246,
+    "hpEnd": 66,
+    "mercy": 0
+   },
+   {
+    "id": "wolf",
+    "name": "Lost Wolf Pup",
+    "ch": 1,
+    "map": "bethlehem",
+    "party": [
+     "joseph",
+     "mary"
+    ],
+    "lv": 2,
+    "hpStart": 66,
+    "hpMax": 66,
+    "t0": 141.5,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 156.73333333333366,
+    "hpEnd": 76,
+    "mercy": 0
+   },
+   {
+    "id": "herod",
+    "name": "Herod, in the Nightmare",
+    "ch": 1,
+    "map": "house",
+    "party": [
+     "joseph",
+     "mary",
+     "ezra",
+     "balthazar"
+    ],
+    "lv": 3,
+    "hpStart": 138,
+    "hpMax": 138,
+    "t0": 177.5,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 7,
+    "tEnd": 282.11666666662893,
+    "hpEnd": 116,
+    "mercy": 0
+   }
+  ],
+  "choices": [
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 2
+   },
+   {
+    "map": "house",
+    "q": "* Sleep now?",
+    "opts": [
+     "Yes",
+     "Not yet"
+    ],
+    "pick": 0
+   }
+  ],
+  "minis": [
+   {
+    "kind": "DashGame",
+    "ch": 1,
+    "map": "house",
+    "t0": 283.2,
+    "plays": 0,
+    "res": "{\"lives\":1}"
+   }
+  ],
+  "chapters": {
+   "1": {
+    "t": 2.2,
+    "lv": 1
+   },
+   "2": {
+    "t": 309.9,
+    "lv": 1
+   }
+  },
+  "loops": [],
+  "talks": {
+   "road": [
+    "bush",
+    "sign",
+    "lm_fold2",
+    "lm_bigtree1",
+    "donkey",
+    "donkey",
+    "lm_bigtree1",
+    "lm_fold2",
+    "sign",
+    "bush",
+    "bush",
+    "sign",
+    "lm_fold2",
+    "lm_bigtree1"
+   ],
+   "wrong1": [
+    "ang1",
+    "ang1"
+   ],
+   "wrong2": [
+    "ang2"
+   ],
+   "roadb": [
+    "olive1"
+   ],
+   "bethlehem": [
+    "clerk",
+    "w2",
+    "kid",
+    "w1",
+    "door2n",
+    "w1",
+    "kid",
+    "inn1n",
+    "kid",
+    "w1",
+    "door2n",
+    "sold",
+    "stableSign"
+   ],
+   "house": [
+    "hostess",
+    "shelf",
+    "fireH",
+    "table",
+    "jar1",
+    "jar2",
+    "host"
+   ]
+  }
+ },
+ "errors": [],
+ "why": "chapter 2 reached",
+ "args": {
+  "jump": "ch1",
+  "stop": "2",
+  "timeout": "120",
+  "shot": "C:\\Users\\PETITC~1\\AppData\\Local\\Temp\\bot1.png"
+ }
+}

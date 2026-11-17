@@ -1,0 +1,199 @@
+[2s real | 4s game] ch1 lv1 road 4,9 Dialog goal=- hp=56/56 fights=0 err=0
+[3s real | 9s game] ch1 lv1 road 22,6 World goal=npc:road:n:donkey hp=56/56 fights=0 err=0
+   !! npc-blocked-now [road] thief at 36,9 (reachable if other people/actors moved away) @4,9
+   !! trigger-blocked-now [road] trigger thief (31,8 1x4) blocked by an actor for now @4,9
+   !! npc-blocked-now [road] thief at 36,9 (reachable if other people/actors moved away) @5,9
+   !! trigger-blocked-now [road] trigger thief (31,8 1x4) blocked by an actor for now @5,9
+[5s real | 13s game] ch1 lv1 road 24,9 World goal=npc:road:n:donkey hp=56/56 fights=0 err=0
+[6s real | 18s game] ch1 lv1 road 31,9 Battle goal=trig:road:t:1 hp=56/56 fights=1 err=0
+[12s real | 45s game] ch1 lv2 road 32,9 World goal=npc:road:n:donkey hp=66/66 fights=1 err=0
+[14s real | 49s game] ch1 lv2 road 28,9 World goal=npc:road:n:lm_bigtree1 hp=66/66 fights=1 err=0
+[15s real | 55s game] ch1 lv2 road 6,7 Dialog goal=npc:road:n:sign hp=66/66 fights=1 err=0
+[17s real | 60s game] ch1 lv2 wrong1 20,6 World goal=edge:wrong1:e:0 hp=66/66 fights=1 err=0
+[19s real | 65s game] ch1 lv2 wrong2 25,7 World goal=trig:wrong2:t:2 hp=66/66 fights=1 err=0
+[20s real | 71s game] ch1 lv2 wrong2 22,5 World goal=edge:wrong2:e:3 hp=66/66 fights=1 err=0
+   !! WALK-STUCK [wrong2] cannot walk to 21,5 (heading to edge wrong2:e:0 tile 2,6); tile centre is free @22,5 px=357.8,95.2 dir=left leftBlocked=true rightBlocked=false upBlocked=false downBlocked=false
+[22s real | 76s game] ch1 lv2 wrong1 10,7 World goal=npc:wrong1:n:ang1 hp=66/66 fights=1 err=0
+   !! WALK-STUCK [wrong2] cannot walk to 21,5 (heading to edge wrong2:e:3 tile 1,5); tile centre is free @22,5 px=357.8,95.2 dir=left leftBlocked=true rightBlocked=false upBlocked=false downBlocked=false
+[23s real | 82s game] ch1 lv2 road 9,8 World goal=npc:road:n:lm_fold2 hp=66/66 fights=1 err=0
+[25s real | 88s game] ch1 lv2 road 29,9 World goal=edge:road:e:2 hp=66/66 fights=1 err=0
+[26s real | 93s game] ch1 lv2 roadb 12,8 World goal=npc:roadb:n:olive1 hp=66/66 fights=1 err=0
+[28s real | 98s game] ch1 lv2 bethlehem 2,11 World goal=edge:roadb:e:1 hp=66/66 fights=1 err=0
+[30s real | 102s game] ch1 lv2 bethlehem 19,14 World goal=npc:bethlehem:n:kid hp=66/66 fights=1 err=0
+[31s real | 107s game] ch1 lv2 bethlehem 33,7 World goal=npc:bethlehem:n:door2n hp=66/66 fights=1 err=0
+[33s real | 112s game] ch1 lv2 bethlehem 24,11 World goal=npc:bethlehem:n:kid hp=66/66 fights=1 err=0
+[34s real | 117s game] ch1 lv2 bethlehem 21,7 World goal=npc:bethlehem:n:inn1n hp=66/66 fights=1 err=0
+[36s real | 122s game] ch1 lv2 bethlehem 33,11 World goal=npc:bethlehem:n:door2n hp=66/66 fights=1 err=0
+[37s real | 127s game] ch1 lv2 bethlehem 34,10 World goal=npc:bethlehem:n:stableSign hp=66/66 fights=1 err=0
+[39s real | 132s game] ch1 lv2 bethlehem 38,21 World goal=trig:bethlehem:t:5 hp=66/66 fights=1 err=0
+[40s real | 137s game] ch1 lv2 bethlehem 42,19 Dialog goal=trig:bethlehem:t:5 hp=66/66 fights=1 err=0
+[42s real | 143s game] ch1 lv2 bethlehem 42,19 Battle goal=trig:bethlehem:t:5 hp=66/66 fights=2 err=0
+[45s real | 156s game] ch1 lv3 bethlehem 42,19 World goal=trig:bethlehem:t:5 hp=107/107 fights=2 err=0
+[47s real | 164s game] ch1 lv3 house 8,4 World goal=trig:house:t:1 hp=107/107 fights=2 err=0
+[48s real | 172s game] ch1 lv3 house 12,9 World goal=npc:house:n:host hp=138/138 fights=2 err=0
+[50s real | 181s game] ch1 lv3 house 12,4 Battle goal=npc:house:n:bed hp=138/138 fights=3 err=0
+[62s real | 239s game] ch1 lv3 house 12,4 Battle goal=npc:house:n:bed hp=90/138 fights=3 err=0
+[63s real | 245s game] ch1 lv3 house 12,4 Battle goal=npc:house:n:bed hp=93/138 fights=3 err=0
+[71s real | 281s game] ch1 lv5 house 12,4 DashGame goal=npc:house:n:bed hp=178/178 fights=3 err=0
+[74s real | 302s game] ch2 lv1 jordan 5,13 World goal=trig:jordan:t:0 hp=40/40 fights=3 err=0
+[76s real | 309s game] ch2 lv1 jordan 11,13 Battle goal=trig:jordan:t:0 hp=40/40 fights=4 err=0
+[82s real | 338s game] ch2 lv2 jordan 13,13 World goal=npc:jordan:n:wom hp=46/46 fights=4 err=0
+[83s real | 343s game] ch2 lv2 jordan 26,10 World goal=npc:jordan:n:sold hp=46/46 fights=4 err=0
+[85s real | 348s game] ch2 lv2 jordan 20,18 World goal=npc:jordan:n:fireJ hp=46/46 fights=4 err=0
+[86s real | 353s game] ch2 lv2 jordan 32,13 World goal=npc:jordan:n:baptist hp=46/46 fights=4 err=0
+[88s real | 364s game] ch2 lv2 jordan 29,13 LocustGame goal=npc:jordan:n:baptist hp=46/46 fights=4 err=0
+[90s real | 381s game] ch2 lv2 jordan 28,13 World goal=npc:jordan:n:baptist hp=46/46 fights=4 err=0
+[91s real | 386s game] ch2 lv2 jordan 25,8 World goal=npc:jordan:n:sold hp=122/122 fights=4 err=0
+[93s real | 391s game] ch2 lv2 jordan 38,20 World goal=trig:jordan:t:1 hp=122/122 fights=4 err=0
+[94s real | 399s game] ch2 lv2 jordan 38,20 Battle goal=trig:jordan:t:1 hp=122/122 fights=5 err=0
+[97s real | 413s game] ch2 lv3 jordan 34,15 World goal=npc:jordan:n:baptist hp=176/176 fights=5 err=0
+[99s real | 418s game] ch2 lv3 jordan 19,16 World goal=npc:jordan:n:fireJ hp=176/176 fights=5 err=0
+[100s real | 423s game] ch2 lv3 jordan 22,13 World goal=npc:jordan:n:gq_jordan hp=176/176 fights=5 err=0
+[102s real | 428s game] ch2 lv3 jordan 34,12 World goal=edge:jordan:e:2 hp=176/176 fights=5 err=0
+[103s real | 432s game] ch2 lv3 wild 1,13 World goal=trig:wild:t:3 hp=176/176 fights=5 err=0
+[105s real | 439s game] ch2 lv3 wild 7,11 Battle goal=trig:wild:t:0 hp=176/176 fights=6 err=0
+[108s real | 453s game] ch2 lv3 wild 7,11 Battle goal=trig:wild:t:0 hp=160/176 fights=6 err=0
+[109s real | 459s game] ch2 lv4 wild 12,11 World goal=trig:wild:t:1 hp=176/192 fights=6 err=0
+[111s real | 465s game] ch2 lv4 wild 13,13 World goal=npc:wild:n:lm_bigrock2 hp=50/58 fights=6 err=0
+[113s real | 470s game] ch2 lv4 wild 25,13 World goal=edge:wild:e:2 hp=50/58 fights=6 err=0
+[114s real | 475s game] ch2 lv4 wild10 15,8 World goal=trig:wild10:t:3 hp=56/58 fights=6 err=0
+[116s real | 483s game] ch2 lv4 wild10 18,8 Battle goal=trig:wild10:t:3 hp=56/58 fights=7 err=0
+[122s real | 492s game] ch2 lv4 wild10 32,8 World goal=edge:wild10:e:1 hp=56/58 fights=7 err=0
+[123s real | 497s game] ch2 lv4 wild20 18,7 World goal=trig:wild20:t:3 hp=58/58 fights=7 err=0
+[126s real | 506s game] ch2 lv4 wild30 6,7 World goal=edge:wild30:e:1 hp=58/58 fights=7 err=0
+[128s real | 512s game] ch2 lv4 wild40 5,16 World goal=trig:wild40:t:2 hp=58/58 fights=7 err=0
+[129s real | 517s game] ch2 lv4 wild40 28,13 World goal=trig:wild40:t:2 hp=58/58 fights=7 err=0
+[131s real | 525s game] ch2 lv4 wild40 31,10 Battle goal=trig:wild40:t:2 hp=58/58 fights=8 err=0
+[146s real | 603s game] ch2 lv5 wild40 31,10 World goal=trig:wild40:t:2 hp=64/64 fights=8 err=0
+[148s real | 607s game] ch3 lv5 galilee 9,11 World goal=trig:galilee:t:0 hp=214/214 fights=8 err=0
+[149s real | 612s game] ch3 lv5 galilee 13,14 World goal=npc:galilee:n:jamesN hp=214/214 fights=8 err=0
+[151s real | 617s game] ch3 lv5 galilee 29,12 World goal=trig:galilee:t:1 hp=214/214 fights=8 err=0
+[152s real | 622s game] ch3 lv5 galilee 26,13 World goal=npc:galilee:n:lm_netrack1 hp=214/214 fights=8 err=0
+[154s real | 627s game] ch3 lv5 galilee 20,17 World goal=npc:galilee:n:boat hp=214/214 fights=8 err=0
+[155s real | 632s game] ch3 lv5 galilee 35,16 World goal=npc:galilee:n:vil1 hp=214/214 fights=8 err=0
+[157s real | 637s game] ch3 lv5 galilee 25,10 World goal=npc:galilee:n:gq_galilee hp=214/214 fights=8 err=0
+[158s real | 642s game] ch3 lv5 galilee 36,13 World goal=npc:galilee:n:vil1 hp=214/214 fights=8 err=0
+[160s real | 647s game] ch3 lv5 galilee 19,20 World goal=npc:galilee:n:fireG hp=214/214 fights=8 err=0
+[162s real | 652s game] ch3 lv5 galilee 1,14 World goal=edge:galilee:e:8 hp=214/214 fights=8 err=0
+[163s real | 656s game] ch3 lv5 nazarethroad 28,7 World goal=npc:nazarethroad:n:signB hp=214/214 fights=8 err=0
+[165s real | 661s game] ch3 lv5 nazarethroad 29,17 World goal=npc:nazarethroad:n:nb2 hp=214/214 fights=8 err=0
+[166s real | 667s game] ch3 lv5 nazarethroad 22,11 Battle goal=trig:nazarethroad:t:1 hp=214/214 fights=9 err=0
+[169s real | 681s game] ch3 lv5 nazarethroad 22,11 Battle goal=trig:nazarethroad:t:1 hp=203/214 fights=9 err=0
+[174s real | 701s game] ch3 lv6 nazarethroad 18,11 World goal=npc:nazarethroad:n:lm_bigolive0 hp=236/236 fights=9 err=0
+[175s real | 705s game] ch3 lv6 nazarethroad 31,15 World goal=npc:nazarethroad:n:lm_fold1 hp=236/236 fights=9 err=0
+[177s real | 710s game] ch3 lv6 nazarethroad 25,5 World goal=npc:nazarethroad:n:nb4 hp=236/236 fights=9 err=0
+[178s real | 715s game] ch3 lv6 nazarethroad 6,11 Dialog goal=npc:nazarethroad:n:nb4 hp=236/236 fights=9 err=0
+[180s real | 720s game] ch3 lv6 nazarethroad 30,11 World goal=edge:nazarethroad:e:0 hp=236/236 fights=9 err=0
+[181s real | 725s game] ch3 lv6 galilee 13,14 World goal=npc:galilee:n:boat hp=236/236 fights=9 err=0
+[183s real | 730s game] ch3 lv6 galilee 32,20 World goal=npc:galilee:n:boat2 hp=236/236 fights=9 err=0
+[184s real | 735s game] ch3 lv6 canaroad 3,10 World goal=npc:canaroad:n:woman2 hp=236/236 fights=9 err=0
+[186s real | 739s game] ch3 lv6 canaroad 22,14 World goal=npc:canaroad:n:lm_bigolive1 hp=236/236 fights=9 err=0
+[188s real | 744s game] ch3 lv6 canaroad 22,9 World goal=npc:canaroad:n:winesell hp=236/236 fights=9 err=0
+[189s real | 749s game] ch3 lv6 canaroad 32,7 World goal=npc:canaroad:n:lm_watchtower2 hp=236/236 fights=9 err=0
+[191s real | 753s game] ch3 lv6 cana 8,10 Dialog goal=trig:cana:t:0 hp=236/236 fights=9 err=0
+[192s real | 763s game] ch3 lv6 cana 8,10 WineGame goal=trig:cana:t:0 hp=236/236 fights=9 err=0
+[195s real | 779s game] ch3 lv6 cana 8,10 Battle goal=trig:cana:t:0 hp=236/236 fights=10 err=0
+[203s real | 817s game] ch3 lv7 cana 8,10 World goal=trig:cana:t:0 hp=258/258 fights=10 err=0
+[204s real | 822s game] ch3 lv7 cana 14,14 World goal=npc:cana:n:chat1 hp=258/258 fights=10 err=0
+[206s real | 826s game] ch3 lv7 cana 12,7 World goal=npc:cana:n:gt2 hp=258/258 fights=10 err=0
+[207s real | 830s game] ch3 lv7 cana 20,7 World goal=npc:cana:n:srv2 hp=258/258 fights=10 err=0
+[209s real | 835s game] ch3 lv7 cana 21,16 World goal=npc:cana:n:lm_jars60 hp=258/258 fights=10 err=0
+[210s real | 840s game] ch3 lv7 cana 10,16 World goal=edge:cana:e:1 hp=258/258 fights=10 err=0
+[212s real | 845s game] ch3 lv7 grainfields 3,10 World goal=npc:grainfields:n:pluckA hp=258/258 fights=10 err=0
+[213s real | 850s game] ch3 lv7 grainfields 21,9 World goal=npc:grainfields:n:lm_watchtower0 hp=258/258 fights=10 err=0
+[215s real | 855s game] ch3 lv7 grainfields 31,10 World goal=npc:grainfields:n:farmer hp=258/258 fights=10 err=0
+[217s real | 861s game] ch3 lv7 grainfields 9,9 World goal=edge:grainfields:e:1 hp=258/258 fights=10 err=0
+[218s real | 865s game] ch3 lv7 grainfields 34,9 World goal=edge:grainfields:e:1 hp=258/258 fights=10 err=0
+[220s real | 870s game] ch3 lv7 capernaum 15,12 World goal=trig:capernaum:t:0 hp=258/258 fights=10 err=0
+[221s real | 876s game] ch3 lv7 peterhouse 10,9 Battle goal=trig:capernaum:t:0 hp=258/258 fights=11 err=0
+[229s real | 915s game] ch3 lv7 capernaum 11,10 World goal=npc:capernaum:n:gq_capernaum hp=264/264 fights=11 err=0
+[230s real | 921s game] ch3 lv7 peterhouse 16,4 World goal=npc:peterhouse:n:bedP hp=264/264 fights=11 err=0
+[232s real | 928s game] ch3 lv7 peterhouse 10,10 World goal=edge:peterhouse:e:0 hp=264/264 fights=11 err=0
+[233s real | 933s game] ch3 lv7 capernaum 31,13 World goal=trig:capernaum:t:1 hp=264/264 fights=11 err=0
+[235s real | 940s game] ch3 lv7 capernaum 35,17 Battle goal=trig:capernaum:t:2 hp=264/264 fights=12 err=0
+[241s real | 972s game] ch3 lv7 capernaum 35,17 Battle goal=trig:capernaum:t:2 hp=249/264 fights=12 err=0
+[242s real | 978s game] ch3 lv7 capernaum 35,17 Battle goal=trig:capernaum:t:2 hp=219/264 fights=12 err=0
+[244s real | 986s game] ch3 lv7 capernaum 35,17 Battle goal=trig:capernaum:t:2 hp=204/264 fights=12 err=0
+[258s real | 1055s game] ch4 lv9 gerasalanding 15,7 World goal=npc:gerasalanding:n:signL hp=308/308 fights=12 err=0
+[260s real | 1060s game] ch4 lv9 gerasalanding 23,12 World goal=npc:gerasalanding:n:lm_netrack0 hp=308/308 fights=12 err=0
+[261s real | 1065s game] ch4 lv9 gerasalanding 7,9 World goal=npc:gerasalanding:n:boatL hp=308/308 fights=12 err=0
+[263s real | 1070s game] ch4 lv9 gerasalanding 32,9 World goal=edge:gerasalanding:e:0 hp=308/308 fights=12 err=0
+[264s real | 1075s game] ch4 lv9 gerasa 11,14 World goal=trig:gerasa:t:2 hp=308/308 fights=12 err=0
+[266s real | 1081s game] ch4 lv9 gerasa 16,11 Battle goal=trig:gerasa:t:2 hp=308/308 fights=13 err=0
+[269s real | 1096s game] ch4 lv9 gerasa 16,11 Battle goal=trig:gerasa:t:2 hp=292/308 fights=13 err=0
+[284s real | 1178s game] ch4 lv10 pasture 22,10 World goal=trig:gerasa:t:2 hp=330/330 fights=13 err=0
+[286s real | 1183s game] ch4 lv10 pasture 22,10 Dialog goal=trig:gerasa:t:2 hp=330/330 fights=13 err=0
+[287s real | 1187s game] ch4 lv10 gerasatown 18,11 Dialog goal=trig:gerasa:t:2 hp=330/330 fights=13 err=0
+[289s real | 1192s game] ch4 lv10 capstreet 8,11 World goal=trig:gerasa:t:2 hp=330/330 fights=13 err=0
+[290s real | 1196s game] ch4 lv10 capstreet 17,11 World goal=npc:capstreet:n:cr0 hp=330/330 fights=13 err=0
+[292s real | 1201s game] ch4 lv10 capstreet 30,11 World goal=npc:capstreet:n:cr0 hp=330/330 fights=13 err=0
+[294s real | 1206s game] ch4 lv10 capstreet 34,10 World goal=npc:capstreet:n:cr5 hp=330/330 fights=13 err=0
+[295s real | 1211s game] ch4 lv10 capstreet 17,10 World goal=npc:capstreet:n:cr2 hp=330/330 fights=13 err=0
+[297s real | 1215s game] ch4 lv10 capstreet 4,15 World goal=edge:capstreet:e:2 hp=330/330 fights=13 err=0
+[298s real | 1221s game] ch4 lv10 capstreet 28,14 World goal=edge:capstreet:e:2 hp=330/330 fights=13 err=0
+[300s real | 1227s game] ch4 lv10 jairushouse 3,3 World goal=npc:jairushouse:n:shelfJ hp=330/330 fights=13 err=0
+[301s real | 1234s game] ch4 lv10 jairushouse 11,8 World goal=edge:jairushouse:e:0 hp=330/330 fights=13 err=0
+[303s real | 1239s game] ch4 lv10 hillside 1,9 World goal=npc:hillside:n:sit3 hp=330/330 fights=13 err=0
+   !! NPC-UNREACHABLE [hillside] boatH at 40,20 cannot be talked to from any reachable tile @2,12
+[304s real | 1243s game] ch4 lv10 hillside 12,4 World goal=npc:hillside:n:sit7 hp=330/330 fights=13 err=0
+[306s real | 1248s game] ch4 lv10 hillside 19,11 World goal=trig:hillside:t:2 hp=330/330 fights=13 err=0
+[307s real | 1252s game] ch4 lv10 hillside 14,15 World goal=npc:hillside:n:sit31 hp=330/330 fights=13 err=0
+   !! NPC-UNREACHABLE [hillside] boatH at 40,20 cannot be talked to from any reachable tile @19,12
+[309s real | 1256s game] ch4 lv10 hillside 4,18 World goal=npc:hillside:n:sit28 hp=330/330 fights=13 err=0
+[310s real | 1261s game] ch4 lv10 hillside 18,18 World goal=npc:hillside:n:sit40 hp=330/330 fights=13 err=0
+[312s real | 1265s game] ch4 lv10 hillside 24,9 World goal=npc:hillside:n:lm_preach0 hp=330/330 fights=13 err=0
+[313s real | 1270s game] ch4 lv10 hillside 17,4 World goal=npc:hillside:n:sit8 hp=330/330 fights=13 err=0
+[315s real | 1274s game] ch4 lv10 hillside 4,6 World goal=npc:hillside:n:sit3 hp=330/330 fights=13 err=0
+[316s real | 1278s game] ch4 lv10 hillside 14,8 World goal=- hp=330/330 fights=13 err=0
+[318s real | 1282s game] ch4 lv10 hillside 28,4 World goal=npc:hillside:n:sit20 hp=330/330 fights=13 err=0
+[320s real | 1287s game] ch4 lv10 hillside 33,16 World goal=npc:hillside:n:sit53 hp=330/330 fights=13 err=0
+[321s real | 1291s game] ch4 lv10 hillside 32,18 World goal=npc:hillside:n:signH hp=330/330 fights=13 err=0
+[323s real | 1296s game] ch4 lv10 hillside 44,12 World goal=trig:hillside:t:3 hp=330/330 fights=13 err=0
+[324s real | 1305s game] ch4 lv10 sea 12,8 BalanceGame goal=trig:hillside:t:3 hp=330/330 fights=13 err=0
+[326s real | 1318s game] ch4 lv10 gennesaret 6,12 World goal=trig:hillside:t:3 hp=330/330 fights=13 err=0
+[327s real | 1323s game] ch4 lv10 gennesaret 16,6 World goal=npc:gennesaret:n:sickG2 hp=330/330 fights=13 err=0
+[329s real | 1328s game] ch4 lv10 gennesaret 29,11 World goal=npc:gennesaret:n:mum hp=330/330 fights=13 err=0
+[330s real | 1333s game] ch4 lv10 gennesaret 30,9 World goal=npc:gennesaret:n:sickG5 hp=330/330 fights=13 err=0
+[332s real | 1337s game] ch4 lv10 gennesaret 9,11 World goal=npc:gennesaret:n:boatG hp=330/330 fights=13 err=0
+[333s real | 1342s game] ch4 lv10 gennesaret 16,14 World goal=edge:gennesaret:e:1 hp=330/330 fights=13 err=0
+[335s real | 1347s game] ch4 lv10 gennesaret 38,12 World goal=edge:gennesaret:e:1 hp=330/330 fights=13 err=0
+[336s real | 1352s game] ch4 lv10 northroad 14,8 World goal=- hp=330/330 fights=13 err=0
+[338s real | 1357s game] ch4 lv10 northroad 29,14 World goal=npc:northroad:n:lm_bigtree0 hp=330/330 fights=13 err=0
+[339s real | 1362s game] ch4 lv10 northroad 40,10 World goal=npc:northroad:n:baker hp=330/330 fights=13 err=0
+[341s real | 1367s game] ch4 lv10 northroad 19,13 World goal=npc:northroad:n:sh2 hp=330/330 fights=13 err=0
+[343s real | 1372s game] ch4 lv10 northroad 19,16 World goal=edge:northroad:e:1 hp=330/330 fights=13 err=0
+[344s real | 1378s game] ch4 lv10 northroad 40,11 World goal=edge:northroad:e:1 hp=330/330 fights=13 err=0
+[346s real | 1382s game] ch4 lv10 caesarea 9,13 World goal=trig:caesarea:t:3 hp=330/330 fights=13 err=0
+[347s real | 1387s game] ch4 lv10 hermon 10,26 World goal=trig:hermon:t:1 hp=330/330 fights=13 err=0
+[349s real | 1392s game] ch4 lv10 hermon 23,16 World goal=trig:hermon:t:1 hp=330/330 fights=13 err=0
+[350s real | 1397s game] ch4 lv10 spiritfoot 19,4 World goal=npc:spiritfoot:n:signF hp=330/330 fights=13 err=0
+[352s real | 1402s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=330/330 fights=14 err=0
+[365s real | 1462s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=310/330 fights=14 err=0
+[370s real | 1483s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=290/330 fights=14 err=0
+[371s real | 1489s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=250/330 fights=14 err=0
+[373s real | 1495s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=230/330 fights=14 err=0
+[375s real | 1509s game] ch5 lv12 spiritfoot 21,11 Card goal=trig:spiritfoot:t:1 hp=368/368 fights=14 err=0
+   !! HALT [spiritfoot] chapter 5 reached
+
+=== stopped: chapter 5 reached
+report written to debug/bot/full-fight.json
+
+BATTLES (14):
+  ch1 road thief [fight] -> win turns=2 hp 56->66/56
+  ch1 bethlehem wolf [fight] -> win turns=1 hp 66->76/66
+  ch1 house herod [fight] -> win turns=6 hp 138->133/138
+  ch2 jordan pharisee [fight] -> win turns=3 hp 40->46/40
+  ch2 jordan pelican [fight] -> win turns=1 hp 122->128/122
+  ch2 wild jackal [fight] -> win turns=1 hp 176->176/176
+  ch2 wild10 scorpion [fight] -> win turns=1 hp 56->56/58
+  ch2 wild40 satan [fight] -> win turns=8 hp 58->64/58
+  ch3 nazarethroad hometown [fight] -> win turns=2 hp 214->225/214
+  ch3 cana guest [fight] -> win turns=2 hp 236->258/236
+  ch3 peterhouse scribe [fight] -> win turns=2 hp 258->264/258
+  ch3 capernaum storm [fight] -> win turns=8 hp 264->248/264
+  ch4 gerasa legion [fight] -> win turns=6 hp 308->314/308
+  ch4 spiritfoot spirit [fight] -> win turns=6 hp 330->268/330
+
+MAPS visited: road, wrong1, wrong2, roadb, bethlehem, house, jordan, wild, wild10, wild20, wild30, wild40, galilee, nazarethroad, canaroad, cana, grainfields, capernaum, peterhouse, gerasalanding, gerasa, capstreet, jairushouse, hillside, gennesaret, northroad, caesarea, hermon, spiritfoot
+
+JS errors: 0

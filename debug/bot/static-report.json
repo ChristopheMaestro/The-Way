@@ -1,0 +1,438 @@
+{
+ "issues": [
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "pasture",
+   "msg": "boatP at 7,22 stands on a solid tile"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "hillside",
+   "msg": "boatH at 40,20 stands on a solid tile"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "sea",
+   "msg": "boatS at 40,9 stands on a solid tile"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "sea",
+   "msg": "pas1 at 39,9 stands on a solid tile"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "sea",
+   "msg": "pas2 at 40,9 stands on a solid tile"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "sea",
+   "msg": "pas3 at 41,9 stands on a solid tile"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "sea",
+   "msg": "pasP at 39,9 stands on a solid tile"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "sea",
+   "msg": "boatS2 at 30,15 stands on a solid tile"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "sea",
+   "msg": "lightA at 53,8 cannot be reached"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "map": "sea",
+   "msg": "lightB at 53,12 cannot be reached"
+  }
+ ],
+ "info": [
+  {
+   "kind": "no-way-in",
+   "map": "sea",
+   "msg": "no exit or door in chapters 1-4 leads here (only reachable by a story script, or unused)"
+  }
+ ],
+ "arrivals": {
+  "roadb": [
+   "road@3,8",
+   "bethlehem@35,8"
+  ],
+  "wrong1": [
+   "road@30,7",
+   "wrong2@4,7"
+  ],
+  "house": [
+   "bethlehem@8,10",
+   "(start)@8,8"
+  ],
+  "bethlehem": [
+   "house@28,19",
+   "roadb@2,11"
+  ],
+  "wrong2": [
+   "wrong1@31,7",
+   "gate@4,7"
+  ],
+  "road": [
+   "wrong1@8,9",
+   "roadb@40,10",
+   "(start)@2,9",
+   "(start)@8,9"
+  ],
+  "gate": [
+   "wrong2@25,7"
+  ],
+  "wild": [
+   "jordan@1,11",
+   "wild10@30,10",
+   "(start)@11,11",
+   "(start)@12,11"
+  ],
+  "wild10": [
+   "wild@3,7",
+   "wild20@31,7",
+   "(start)@18,7"
+  ],
+  "jordan": [
+   "wild@42,13",
+   "(start)@2,13",
+   "(start)@12,13",
+   "(start)@28,13",
+   "(start)@38,20"
+  ],
+  "wild20": [
+   "wild10@3,7",
+   "wild30@35,7",
+   "(start)@18,7"
+  ],
+  "wild30": [
+   "wild20@3,7",
+   "wild40@31,7"
+  ],
+  "wild40": [
+   "wild30@3,16",
+   "(start)@3,16"
+  ],
+  "galilee": [
+   "nazarethroad@2,11",
+   "zebedee@4,9",
+   "canaroad@42,12",
+   "(start)@2,11",
+   "(start)@20,16"
+  ],
+  "canaroad": [
+   "galilee@2,10",
+   "cana@37,10"
+  ],
+  "nazarethroad": [
+   "galilee@37,11",
+   "(start)@36,11"
+  ],
+  "zebedee": [
+   "galilee@7,8"
+  ],
+  "cana": [
+   "canaroad@2,10",
+   "grainfields@26,10",
+   "(start)@8,10"
+  ],
+  "grainfields": [
+   "cana@2,10",
+   "capernaum@37,11"
+  ],
+  "capernaum": [
+   "grainfields@2,12",
+   "peterhouse@19,11",
+   "matthewhouse@7,21",
+   "(start)@19,11",
+   "(start)@18,12",
+   "(start)@31,13"
+  ],
+  "peterhouse": [
+   "capernaum@10,12",
+   "(start)@10,12"
+  ],
+  "matthewhouse": [
+   "capernaum@9,10"
+  ],
+  "gerasa": [
+   "gerasalanding@2,11",
+   "pasture@35,14"
+  ],
+  "gerasalanding": [
+   "gerasa@33,9",
+   "(start)@12,9"
+  ],
+  "pasture": [
+   "gerasa@2,9",
+   "gerasatown@21,2",
+   "(start)@22,10"
+  ],
+  "gerasatown": [
+   "pasture@17,18",
+   "(start)@18,11"
+  ],
+  "hillside": [
+   "capstreet@2,12",
+   "gennesaret@45,12",
+   "(start)@19,12"
+  ],
+  "jairushouse": [
+   "capstreet@8,9",
+   "(start)@8,9"
+  ],
+  "capstreet": [
+   "jairushouse@34,9",
+   "hillside@41,11",
+   "(start)@34,9"
+  ],
+  "gennesaret": [
+   "hillside@2,9",
+   "northroad@37,10",
+   "(start)@6,12"
+  ],
+  "northroad": [
+   "gennesaret@2,11",
+   "caesarea@43,11"
+  ],
+  "caesarea": [
+   "northroad@2,19",
+   "hermon@40,19"
+  ],
+  "hermon": [
+   "caesarea@16,27",
+   "spiritfoot@17,7",
+   "(start)@16,27"
+  ],
+  "nazareth": [
+   "(start)@34,12"
+  ],
+  "spiritfoot": [
+   "(start)@20,6"
+  ]
+ },
+ "stats": {
+  "road": {
+   "arrivals": 4,
+   "reachableTiles": 408,
+   "w": 44,
+   "h": 20
+  },
+  "bethlehem": {
+   "arrivals": 2,
+   "reachableTiles": 690,
+   "w": 46,
+   "h": 28
+  },
+  "house": {
+   "arrivals": 2,
+   "reachableTiles": 115,
+   "w": 16,
+   "h": 12
+  },
+  "nazareth": {
+   "arrivals": 1,
+   "reachableTiles": 408,
+   "w": 40,
+   "h": 24
+  },
+  "wrong1": {
+   "arrivals": 2,
+   "reachableTiles": 378,
+   "w": 36,
+   "h": 14
+  },
+  "wrong2": {
+   "arrivals": 2,
+   "reachableTiles": 365,
+   "w": 36,
+   "h": 14
+  },
+  "gate": {
+   "arrivals": 1,
+   "reachableTiles": 326,
+   "w": 30,
+   "h": 14
+  },
+  "roadb": {
+   "arrivals": 2,
+   "reachableTiles": 440,
+   "w": 40,
+   "h": 16
+  },
+  "jordan": {
+   "arrivals": 5,
+   "reachableTiles": 707,
+   "w": 46,
+   "h": 28
+  },
+  "wild": {
+   "arrivals": 4,
+   "reachableTiles": 393,
+   "w": 34,
+   "h": 20
+  },
+  "wild10": {
+   "arrivals": 3,
+   "reachableTiles": 211,
+   "w": 36,
+   "h": 14
+  },
+  "wild20": {
+   "arrivals": 3,
+   "reachableTiles": 447,
+   "w": 40,
+   "h": 16
+  },
+  "wild30": {
+   "arrivals": 2,
+   "reachableTiles": 369,
+   "w": 36,
+   "h": 14
+  },
+  "wild40": {
+   "arrivals": 2,
+   "reachableTiles": 254,
+   "w": 40,
+   "h": 22
+  },
+  "nazarethroad": {
+   "arrivals": 2,
+   "reachableTiles": 566,
+   "w": 40,
+   "h": 22
+  },
+  "galilee": {
+   "arrivals": 5,
+   "reachableTiles": 715,
+   "w": 46,
+   "h": 26
+  },
+  "zebedee": {
+   "arrivals": 1,
+   "reachableTiles": 76,
+   "w": 14,
+   "h": 10
+  },
+  "canaroad": {
+   "arrivals": 2,
+   "reachableTiles": 544,
+   "w": 40,
+   "h": 20
+  },
+  "cana": {
+   "arrivals": 3,
+   "reachableTiles": 362,
+   "w": 30,
+   "h": 20
+  },
+  "grainfields": {
+   "arrivals": 2,
+   "reachableTiles": 568,
+   "w": 40,
+   "h": 20
+  },
+  "capernaum": {
+   "arrivals": 6,
+   "reachableTiles": 475,
+   "w": 40,
+   "h": 24
+  },
+  "peterhouse": {
+   "arrivals": 2,
+   "reachableTiles": 181,
+   "w": 20,
+   "h": 14
+  },
+  "matthewhouse": {
+   "arrivals": 1,
+   "reachableTiles": 129,
+   "w": 18,
+   "h": 12
+  },
+  "gerasalanding": {
+   "arrivals": 2,
+   "reachableTiles": 332,
+   "w": 36,
+   "h": 18
+  },
+  "gerasa": {
+   "arrivals": 2,
+   "reachableTiles": 472,
+   "w": 38,
+   "h": 22
+  },
+  "pasture": {
+   "arrivals": 3,
+   "reachableTiles": 498,
+   "w": 44,
+   "h": 24
+  },
+  "gerasatown": {
+   "arrivals": 2,
+   "reachableTiles": 503,
+   "w": 36,
+   "h": 22
+  },
+  "capstreet": {
+   "arrivals": 3,
+   "reachableTiles": 484,
+   "w": 44,
+   "h": 20
+  },
+  "jairushouse": {
+   "arrivals": 2,
+   "reachableTiles": 128,
+   "w": 18,
+   "h": 12
+  },
+  "hillside": {
+   "arrivals": 3,
+   "reachableTiles": 762,
+   "w": 48,
+   "h": 28
+  },
+  "sea": {
+   "arrivals": 0,
+   "reachableTiles": 139,
+   "w": 56,
+   "h": 20
+  },
+  "gennesaret": {
+   "arrivals": 3,
+   "reachableTiles": 489,
+   "w": 40,
+   "h": 20
+  },
+  "northroad": {
+   "arrivals": 2,
+   "reachableTiles": 548,
+   "w": 46,
+   "h": 22
+  },
+  "caesarea": {
+   "arrivals": 2,
+   "reachableTiles": 546,
+   "w": 44,
+   "h": 26
+  },
+  "hermon": {
+   "arrivals": 3,
+   "reachableTiles": 273,
+   "w": 34,
+   "h": 30
+  },
+  "spiritfoot": {
+   "arrivals": 1,
+   "reachableTiles": 555,
+   "w": 40,
+   "h": 24
+  }
+ }
+}

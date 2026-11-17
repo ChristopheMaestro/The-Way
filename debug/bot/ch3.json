@@ -1,0 +1,227 @@
+{
+ "status": {
+  "vt": 423,
+  "frames": 25387,
+  "ch": 3,
+  "lv": 5,
+  "scene": "WineGame",
+  "map": "cana",
+  "tile": "8,10",
+  "goal": "trig:cana:t:0",
+  "hp": "220/220",
+  "party": "jesus,andrew,peter,john",
+  "flags": 5,
+  "halted": "minigame WineGame did not end within 4 virtual minutes",
+  "errors": 0,
+  "battles": 1
+ },
+ "notes": [
+  {
+   "kind": "GOAL-LOOP",
+   "msg": "npc nazarethroad:n:signB: another script interrupted the walk 4 times (a trigger zone that fires every time you pass, probably on top of it)",
+   "t": 76.9,
+   "map": "nazarethroad",
+   "ch": 3,
+   "tile": "28,8"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"The crowd once drove him to this edge. He simply walked through the mi\"",
+   "t": 123.7,
+   "map": "nazarethroad",
+   "ch": 3,
+   "tile": "30,5"
+  },
+  {
+   "kind": "GOAL-LOOP",
+   "msg": "npc nazarethroad:n:signB: another script interrupted the walk 4 times (a trigger zone that fires every time you pass, probably on top of it)",
+   "t": 129.3,
+   "map": "nazarethroad",
+   "ch": 3,
+   "tile": "28,8"
+  },
+  {
+   "kind": "HALT",
+   "msg": "minigame WineGame did not end within 4 virtual minutes",
+   "t": 418.7,
+   "map": "cana",
+   "ch": 3
+  }
+ ],
+ "report": {
+  "maps": {
+   "galilee": {
+    "visits": 2,
+    "talked": 27,
+    "trigs": 3,
+    "edges": 0
+   },
+   "nazarethroad": {
+    "visits": 1,
+    "talked": 9,
+    "trigs": 3,
+    "edges": 0
+   },
+   "canaroad": {
+    "visits": 1,
+    "talked": 12,
+    "trigs": 0,
+    "edges": 0
+   },
+   "cana": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 0,
+    "edges": 0
+   }
+  },
+  "battles": [
+   {
+    "id": "hometown",
+    "name": "Hometown Crowd",
+    "ch": 3,
+    "map": "nazarethroad",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 5,
+    "hpStart": 220,
+    "hpMax": 220,
+    "t0": 79,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 113.5833333333435,
+    "hpEnd": 220,
+    "mercy": 0
+   }
+  ],
+  "choices": [
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 2
+   }
+  ],
+  "minis": [
+   {
+    "kind": "WineGame",
+    "ch": 3,
+    "map": "cana",
+    "t0": 178.7,
+    "plays": 0
+   }
+  ],
+  "chapters": {
+   "3": {
+    "t": 17.5,
+    "lv": 5
+   }
+  },
+  "loops": [
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"The crowd once drove him to this edge. He simply walked through the mi\"",
+    "t": 123.7,
+    "map": "nazarethroad",
+    "ch": 3,
+    "tile": "30,5"
+   }
+  ],
+  "talks": {
+   "galilee": [
+    "fireG",
+    "jamesN",
+    "lm_netrack1",
+    "gq_galilee",
+    "lm_bigtree0",
+    "gq_galilee",
+    "lm_netrack1",
+    "jamesN",
+    "boat",
+    "lm_netrack1",
+    "boat2",
+    "vil1",
+    "lm_bigtree0",
+    "gq_galilee",
+    "lm_netrack1",
+    "boat",
+    "boat2",
+    "vil1",
+    "lm_bigtree0",
+    "fireG",
+    "fireG",
+    "boat",
+    "lm_netrack1",
+    "boat2",
+    "vil1",
+    "lm_bigtree0",
+    "gq_galilee"
+   ],
+   "nazarethroad": [
+    "signN",
+    "nb1",
+    "nb3",
+    "lm_bigolive0",
+    "goatN",
+    "nb2",
+    "lm_fold1",
+    "signN",
+    "nb4"
+   ],
+   "canaroad": [
+    "woman2",
+    "lm_well0",
+    "lm_bigolive1",
+    "shepR",
+    "donkeyR",
+    "jarR1",
+    "winesell",
+    "gR1",
+    "gR2",
+    "gR3",
+    "signC",
+    "lm_watchtower2"
+   ]
+  }
+ },
+ "errors": [],
+ "why": "minigame WineGame did not end within 4 virtual minutes",
+ "args": {
+  "jump": "ch3",
+  "lv": "5",
+  "stop": "5",
+  "timeout": "700",
+  "out": "debug/bot/ch3.json",
+  "shot": "debug/bot/ch3.png"
+ }
+}

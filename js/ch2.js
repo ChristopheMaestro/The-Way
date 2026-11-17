@@ -12,7 +12,7 @@ ENEMY.pharisee = {
     { name: L('Tithe of Mint (3G)', 'Dîme de menthe (3 P)'), need: () => G.gold >= 3, mercy: 40, fn: async b => { G.gold -= 3; await b.say(hint('You offer a tenth of your mint. He weeps with joy. "Nobody ever tithes the herbs!"', 'Vous offrez un dixième de votre menthe. Il pleure de joie. « Personne ne dîme jamais les herbes ! »')); } }
   ],
   talk: b => [L('Halt! Form 27B: "Declaration of Repentance", in triplicate!', 'Halte ! Formulaire 27B : « Déclaration de repentir », en trois exemplaires !'), L('Is this water kosher? Who tested it?', 'Cette eau est-elle pure ? Qui l’a testée ?'), L('You may not stand on the seventh stone!', 'Vous ne pouvez pas vous tenir sur la septième pierre !')][b.turn % 3],
-  patterns: [() => P.tablets({ iv: 1.6, cols: 7, dur: 6 }), () => P.spears({ iv: 1.15, spd: 170, dur: 5.5 }), () => P.pendulum({ iv: 2.7, dur: 6 }), () => P.laserH({ iv: 1.5, count: 2, dur: 5.5 })]
+  patterns: [() => P.tablets({ iv: 1.6, cols: 7, dur: 6 }), () => P.spears({ iv: 1.15, spd: 170, dur: 5.5 }), () => P.current({ iv: .9 }), () => P.pendulum({ iv: 2.7, dur: 6 }), () => P.laserH({ iv: 1.5, count: 2, dur: 5.5 })]
 };
 ENEMY.pelican = {
   id: 'pelican', name: L('Greedy Pelican', 'Pélican gourmand'), art: 'pelican', hp: 40, def: 0, atk: 3, exp: 16, gold: 6, animal: true, music: 'battle',
@@ -25,7 +25,7 @@ ENEMY.pelican = {
     { name: L('Stare Down', 'Duel de regards'), mercy: 30, text: hint('A staring contest. The pelican wins. But it respects you now.', 'Un concours de regards. Le pélican gagne. Mais il vous respecte maintenant.') }
   ],
   talk: b => [L('SQUAAAWK!', 'COUIIIC !'), L('(chewing noises)', '(bruits de mastication)'), L('Mine now. Fish. Mine.', 'Le poisson. À moi. Maintenant.')][b.turn % 3],
-  patterns: [() => P.arcs({ rate: 4.5, dur: 5.5 }), () => P.jaws({ iv: 2.1, dur: 6 }), () => P.wave({ dur: 5.5 }), () => P.arcs({ rate: 6, g: 110, dur: 5.5 })]
+  patterns: [() => P.arcs({ rate: 4.5, dur: 5.5 }), () => P.jaws({ iv: 2.1, dur: 6 }), () => P.current(), () => P.wave({ dur: 5.5 }), () => P.arcs({ rate: 6, g: 110, dur: 5.5 })]
 };
 ENEMY.jackal = {
   id: 'jackal', name: L('Hungry Jackal', 'Chacal affamé'), art: 'jackal', hp: 26, def: 0, atk: 3, exp: 11, gold: 0, animal: true, music: 'battle',

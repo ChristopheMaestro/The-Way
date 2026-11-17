@@ -1,0 +1,598 @@
+{
+ "status": {
+  "vt": 1104,
+  "frames": 66233,
+  "ch": 3,
+  "lv": 5,
+  "scene": "World",
+  "map": "nazarethroad",
+  "tile": "28,8",
+  "goal": "npc:nazarethroad:n:signB",
+  "hp": "214/214",
+  "party": "jesus,andrew,peter,john",
+  "flags": 4,
+  "halted": "no progress for 420s",
+  "errors": 0,
+  "battles": 8
+ },
+ "notes": [
+  {
+   "kind": "npc-blocked-now",
+   "msg": "thief at 36,9 (reachable if other people/actors moved away)",
+   "t": 15.6,
+   "map": "road",
+   "ch": 1,
+   "tile": "4,9"
+  },
+  {
+   "kind": "trigger-blocked-now",
+   "msg": "trigger thief (31,8 1x4) blocked by an actor for now",
+   "t": 15.6,
+   "map": "road",
+   "ch": 1,
+   "tile": "4,9"
+  },
+  {
+   "kind": "npc-blocked-now",
+   "msg": "thief at 36,9 (reachable if other people/actors moved away)",
+   "t": 15.9,
+   "map": "road",
+   "ch": 1,
+   "tile": "5,9"
+  },
+  {
+   "kind": "trigger-blocked-now",
+   "msg": "trigger thief (31,8 1x4) blocked by an actor for now",
+   "t": 15.9,
+   "map": "road",
+   "ch": 1,
+   "tile": "5,9"
+  },
+  {
+   "kind": "WALK-STUCK",
+   "msg": "cannot walk to 21,5 (heading to edge wrong2:e:0 tile 2,6); tile centre is free",
+   "t": 81.8,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "22,5 px=357.3,96.2 dir=left leftBlocked=true rightBlocked=false upBlocked=false downBlocked=false"
+  },
+  {
+   "kind": "WALK-STUCK",
+   "msg": "cannot walk to 21,5 (heading to edge wrong2:e:3 tile 1,5); tile centre is free",
+   "t": 84.4,
+   "map": "wrong2",
+   "ch": 1,
+   "tile": "22,5 px=357.3,96.2 dir=left leftBlocked=true rightBlocked=false upBlocked=false downBlocked=false"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"The crowd once drove him to this edge. He simply walked through the mi\"",
+   "t": 686.7,
+   "map": "nazarethroad",
+   "ch": 3,
+   "tile": "28,5"
+  },
+  {
+   "kind": "HALT",
+   "msg": "no progress for 420s",
+   "t": 1098.1,
+   "map": "nazarethroad",
+   "ch": 3
+  }
+ ],
+ "report": {
+  "maps": {
+   "road": {
+    "visits": 2,
+    "talked": 14,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wrong1": {
+    "visits": 2,
+    "talked": 2,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wrong2": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 1,
+    "edges": 0
+   },
+   "roadb": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 0,
+    "edges": 0
+   },
+   "bethlehem": {
+    "visits": 1,
+    "talked": 13,
+    "trigs": 1,
+    "edges": 0
+   },
+   "house": {
+    "visits": 1,
+    "talked": 7,
+    "trigs": 1,
+    "edges": 0
+   },
+   "jordan": {
+    "visits": 1,
+    "talked": 24,
+    "trigs": 2,
+    "edges": 0
+   },
+   "wild": {
+    "visits": 1,
+    "talked": 8,
+    "trigs": 4,
+    "edges": 0
+   },
+   "wild10": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 2,
+    "edges": 0
+   },
+   "wild20": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 2,
+    "edges": 0
+   },
+   "wild30": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 1,
+    "edges": 0
+   },
+   "wild40": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 1,
+    "edges": 0
+   },
+   "galilee": {
+    "visits": 1,
+    "talked": 20,
+    "trigs": 3,
+    "edges": 0
+   },
+   "nazarethroad": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 1,
+    "edges": 0
+   }
+  },
+  "battles": [
+   {
+    "id": "thief",
+    "name": "Road Thief",
+    "ch": 1,
+    "map": "road",
+    "party": [
+     "joseph",
+     "mary"
+    ],
+    "lv": 1,
+    "hpStart": 56,
+    "hpMax": 56,
+    "t0": 28.5,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 55.383333333331,
+    "hpEnd": 66,
+    "mercy": 0
+   },
+   {
+    "id": "wolf",
+    "name": "Lost Wolf Pup",
+    "ch": 1,
+    "map": "bethlehem",
+    "party": [
+     "joseph",
+     "mary"
+    ],
+    "lv": 2,
+    "hpStart": 66,
+    "hpMax": 66,
+    "t0": 150.8,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 168.11666666666036,
+    "hpEnd": 66,
+    "mercy": 0
+   },
+   {
+    "id": "herod",
+    "name": "Herod, in the Nightmare",
+    "ch": 1,
+    "map": "house",
+    "party": [
+     "joseph",
+     "mary",
+     "ezra",
+     "balthazar"
+    ],
+    "lv": 3,
+    "hpStart": 138,
+    "hpMax": 138,
+    "t0": 188.9,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 7,
+    "tEnd": 295.4166666666444,
+    "hpEnd": 120,
+    "mercy": 0
+   },
+   {
+    "id": "pharisee",
+    "name": "Inspector of the Law",
+    "ch": 2,
+    "map": "jordan",
+    "party": [
+     "jesus"
+    ],
+    "lv": 1,
+    "hpStart": 40,
+    "hpMax": 40,
+    "t0": 326.7,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 3,
+    "tEnd": 360.21666666671985,
+    "hpEnd": 46,
+    "mercy": 0
+   },
+   {
+    "id": "pelican",
+    "name": "Greedy Pelican",
+    "ch": 2,
+    "map": "jordan",
+    "party": [
+     "jesus",
+     "andrew",
+     "john"
+    ],
+    "lv": 2,
+    "hpStart": 122,
+    "hpMax": 122,
+    "t0": 415.1,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 434.6666666668065,
+    "hpEnd": 128,
+    "mercy": 0
+   },
+   {
+    "id": "jackal",
+    "name": "Hungry Jackal",
+    "ch": 2,
+    "map": "wild",
+    "party": [
+     "jesus",
+     "andrew",
+     "john",
+     "peter"
+    ],
+    "lv": 3,
+    "hpStart": 176,
+    "hpMax": 176,
+    "t0": 456.2,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 479.5333333335254,
+    "hpEnd": 192,
+    "mercy": 0
+   },
+   {
+    "id": "scorpion",
+    "name": "Desert Scorpion",
+    "ch": 2,
+    "map": "wild10",
+    "party": [
+     "jesus"
+    ],
+    "lv": 4,
+    "hpStart": 58,
+    "hpMax": 58,
+    "t0": 497.7,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 1,
+    "tEnd": 511.1000000002288,
+    "hpEnd": 58,
+    "mercy": 0
+   },
+   {
+    "id": "satan",
+    "name": "The Tempter",
+    "ch": 2,
+    "map": "wild40",
+    "party": [
+     "jesus"
+    ],
+    "lv": 4,
+    "hpStart": 58,
+    "hpMax": 58,
+    "t0": 542.7,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 8,
+    "tEnd": 624.5666666666773,
+    "hpEnd": 64,
+    "mercy": 0
+   }
+  ],
+  "choices": [
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "road",
+    "q": "* What do you do?",
+    "opts": [
+     "Push it",
+     "Reason with it",
+     "Offer bread"
+    ],
+    "pick": 2
+   },
+   {
+    "map": "house",
+    "q": "* Sleep now?",
+    "opts": [
+     "Yes",
+     "Not yet"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "jordan",
+    "q": "",
+    "opts": [
+     "“Prepare the way of the Lord, make straight paths for him.”",
+     "“Let it be so now; it is proper to do this to fulfill all righteousness.”",
+     "“Blessed are those who have not seen and yet have believed.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "jordan",
+    "q": "",
+    "opts": [
+     "“Prepare the way of the Lord, make straight paths for him.”",
+     "“Let it be so now; it is proper to do this to fulfill all righteousness.”",
+     "“Blessed are those who have not seen and yet have believed.”"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 2
+   }
+  ],
+  "minis": [
+   {
+    "kind": "DashGame",
+    "ch": 1,
+    "map": "house",
+    "t0": 296.5,
+    "plays": 0,
+    "res": "{\"lives\":1}"
+   },
+   {
+    "kind": "LocustGame",
+    "ch": 2,
+    "map": "jordan",
+    "t0": 379.3,
+    "plays": 0,
+    "res": "{\"score\":22}"
+   }
+  ],
+  "chapters": {
+   "1": {
+    "t": 12.1,
+    "lv": 1
+   },
+   "2": {
+    "t": 323.2,
+    "lv": 1
+   },
+   "3": {
+    "t": 626.4,
+    "lv": 5
+   }
+  },
+  "loops": [
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"The crowd once drove him to this edge. He simply walked through the mi\"",
+    "t": 686.7,
+    "map": "nazarethroad",
+    "ch": 3,
+    "tile": "28,5"
+   }
+  ],
+  "talks": {
+   "road": [
+    "bush",
+    "sign",
+    "lm_fold2",
+    "lm_bigtree1",
+    "donkey",
+    "donkey",
+    "lm_bigtree1",
+    "lm_fold2",
+    "sign",
+    "bush",
+    "bush",
+    "sign",
+    "lm_fold2",
+    "lm_bigtree1"
+   ],
+   "wrong1": [
+    "ang1",
+    "ang1"
+   ],
+   "wrong2": [
+    "ang2"
+   ],
+   "roadb": [
+    "olive1"
+   ],
+   "bethlehem": [
+    "clerk",
+    "w2",
+    "kid",
+    "w1",
+    "door2n",
+    "w1",
+    "kid",
+    "inn1n",
+    "kid",
+    "w1",
+    "door2n",
+    "sold",
+    "stableSign"
+   ],
+   "house": [
+    "hostess",
+    "shelf",
+    "fireH",
+    "table",
+    "jar1",
+    "jar2",
+    "host"
+   ],
+   "jordan": [
+    "wom",
+    "tax",
+    "johnN",
+    "andrewN",
+    "sold",
+    "pilgrim",
+    "gq_jordan",
+    "fireJ",
+    "lm_bigtree1",
+    "baptist",
+    "sold",
+    "pilgrim",
+    "gq_jordan",
+    "pilgrim",
+    "sold",
+    "baptist",
+    "baptist",
+    "sold",
+    "pilgrim",
+    "gq_jordan",
+    "tax",
+    "wom",
+    "fireJ",
+    "lm_bigtree1"
+   ],
+   "wild": [
+    "gg_hermit",
+    "waitA",
+    "waitJ",
+    "waitP",
+    "gg_hermit",
+    "lm_bigrock2",
+    "lm_bigrock1",
+    "lm_bigrock3"
+   ],
+   "galilee": [
+    "fireG",
+    "jamesN",
+    "lm_netrack1",
+    "gq_galilee",
+    "lm_bigtree0",
+    "gq_galilee",
+    "lm_netrack1",
+    "jamesN",
+    "boat",
+    "lm_netrack1",
+    "boat2",
+    "vil1",
+    "lm_bigtree0",
+    "gq_galilee",
+    "lm_netrack1",
+    "boat",
+    "boat2",
+    "vil1",
+    "lm_bigtree0",
+    "fireG"
+   ],
+   "nazarethroad": [
+    "signN"
+   ]
+  }
+ },
+ "errors": [],
+ "why": "no progress for 420s",
+ "args": {
+  "jump": "ch1",
+  "stop": "5",
+  "timeout": "1500",
+  "out": "debug/bot/full2.json",
+  "shot": "debug/bot/full2.png"
+ }
+}

@@ -134,7 +134,6 @@ const LOOK = {
   kidron: { edge: ['L', 'C', 'b', 'L', 'o'], deep: ['C', 'L'] },
   shore5: { edge: ['B', 'F', 'L', 'b', 'P'], deep: ['L', 'C', 'B'] }, boatshore: { edge: ['B', 'F', 'L', 'b', 'P'], deep: ['L', 'C', 'B'] }, shore12: { edge: ['B', 'F', 'L', 'b', 'P'], deep: ['L', 'C', 'B'] },
   soils: { edge: ['o', 'b', 'L', 'o', 'F'], deep: ['L', 'C'], groves: [['o', 1.1], ['b', 1.0], ['L', 1.2]] },
-  gerasa: { theme: 'desert', edge: ['^', 'O', '^', 'M', '^'], deep: ['^'], keep: [[29, 6]] },
   /* arrival points used by W.load / checkpoints that are not on a road (keep: always walkable) */
   hills6: { keep: [[3, 14]] }, olivet: { keep: [[20, 13], [3, 15]] }, jerusalem: { keep: [[41, 14]] },
   golgotha: { edge: ['^', 'O', '^', '^'], deep: ['^'], groves: [['O', .9], ['x', 1.0]] },
@@ -328,11 +327,7 @@ function polish(d, id) {
 const BACKS = {
   road: [{ x: 0, y: 8, w: 1, h: 4, to: 'wrong1', tx: 30, ty: 7, dir: 'left', cond: () => !!G.flags.godDone }],
   bethlehem: [{ x: 0, y: 9, w: 1, h: 3, to: 'roadb', tx: 35, ty: 8, dir: 'left' }],
-  wild: [{ x: 0, y: 10, w: 1, h: 4, to: 'jordan', tx: 42, ty: 13, dir: 'left' }],
-  cana: [{ x: 0, y: 9, w: 1, h: 3, to: 'galilee', tx: 42, ty: 12, dir: 'left' }],
-  capernaum: [{ x: 0, y: 11, w: 1, h: 3, to: 'cana', tx: 26, ty: 10, dir: 'left' }],
-  hillside: [{ x: 0, y: 12, w: 1, h: 2, to: 'gerasa', tx: 20, ty: 10, dir: 'left' }],
-  caesarea: [{ x: 0, y: 9, w: 1, h: 3, to: 'hillside', tx: 38, ty: 12, dir: 'left' }]
+  wild: [{ x: 0, y: 10, w: 1, h: 4, to: 'jordan', tx: 42, ty: 13, dir: 'left' }]
 };
 function addBacks(d, id) {
   for (const b of BACKS[id] || []) {

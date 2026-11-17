@@ -14,13 +14,13 @@ foe({ id: 'zealot', en: 'Overzealous Zealot', fr: 'Zélote trop zélé', hp: 38,
   flav: [['The torch flickers. So does his certainty.', 'La torche vacille. Sa certitude aussi.'], ['He mutters a list of grievances. It is alphabetical.', 'Il marmonne une liste de griefs. Elle est alphabétique.']],
   acts: [['Ask About Breakfast', 'Parler du petit-déjeuner', 45, 'You ask if he has eaten. He hasn’t. Revolution is hard on an empty stomach.', 'Vous demandez s’il a mangé. Non. La révolution est dure à jeun.'], ['Agree Loudly', 'Approuver bruyamment', 20, 'You agree with everything. He becomes suspicious.', 'Vous approuvez tout. Il devient méfiant.'], ['Offer Bread', 'Offrir du pain', 70, 'He eats the bread and forgets about Rome for a moment.', 'Il mange le pain et oublie Rome un instant.']],
   talk: [['Down with the occupation!', 'À bas l’occupation !'], ['Also taxes! And the bad roads!', 'Et les taxes ! Et les mauvaises routes !']],
-  pats: [() => P.arcs({ dur: 6 }), () => P.laserV({ iv: 1.2, count: 2, dur: 6 }), () => P.spiral({ rate: 11, arms: 3, dur: 6 }), () => P.sweep({ iv: 1.1, dur: 6 })] });
+  pats: [() => P.arcs({ dur: 6 }), () => P.laserV({ iv: 1.2, count: 2, dur: 6 }), () => P.lanes({ iv: .5, dur: 6 }), () => P.sweep({ iv: 1.1, dur: 6 })] });
 foe({ id: 'legionary', en: 'Bored Legionary', fr: 'Légionnaire ennuyé', hp: 42, atk: 5, exp: 26, gold: 14,
   intro: ['A Roman legionary blocks the way, spear lowered. He is very, very bored.', 'Un légionnaire romain barre le passage, lance baissée. Il s’ennuie énormément.'], check: ['LEGIONARY — ATK 5 DEF 1. Posted here for a year. Counts clouds.', 'LÉGIONNAIRE — ATQ 5 DÉF 1. Affecté ici depuis un an. Compte les nuages.'],
   flav: [['He sighs. Even his armour looks tired.', 'Il soupire. Même son armure a l’air fatiguée.'], ['He checks his spear for rust. There is a little.', 'Il vérifie la rouille sur sa lance. Il y en a un peu.']],
   acts: [['Ask About Home', 'Parler de sa maison', 40, 'He misses Gaul. Specifically, its cheese.', 'La Gaule lui manque. Surtout son fromage.'], ['Salute Back', 'Rendre le salut', 30, 'You salute badly. He corrects your elbow. A friendship begins.', 'Vous saluez mal. Il corrige votre coude. Une amitié naît.']],
   talk: [['Move along. Or do not. I am paid either way.', 'Circulez. Ou pas. Je suis payé dans les deux cas.'], ['Do you know any good jokes about Judea?', 'Vous connaissez de bonnes blagues sur la Judée ?']],
-  pats: [() => P.spears({ iv: .8, spd: 200, dur: 6 }), () => P.jaws({ dur: 6 }), () => P.cross({ iv: 1.3, dur: 6 }), () => P.closing({ iv: 1.5, n: 18, dur: 6 })] });
+  pats: [() => P.spears({ iv: .8, spd: 200, dur: 6 }), () => P.jaws({ dur: 6 }), () => P.shield({ dur: 7 }), () => P.cross({ iv: 1.3, dur: 6 }), () => P.closing({ iv: 1.5, n: 18, dur: 6 })] });
 
 /* ---------- boss 5: the Whitewashed Tomb (hypocrisy) ---------- */
 ENEMY.whitetomb = {

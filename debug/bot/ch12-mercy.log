@@ -1,0 +1,107 @@
+[2s real | 8s game] ch1 lv1 road 5,9 World goal=npc:road:n:bush hp=56/56 fights=0 err=0
+   !! npc-blocked-now [road] thief at 36,9 (reachable if other people/actors moved away) @4,9
+   !! trigger-blocked-now [road] trigger thief (31,8 1x4) blocked by an actor for now @4,9
+[3s real | 12s game] ch1 lv1 road 22,7 World goal=npc:road:n:donkey hp=56/56 fights=0 err=0
+   !! npc-blocked-now [road] thief at 36,9 (reachable if other people/actors moved away) @5,9
+   !! trigger-blocked-now [road] trigger thief (31,8 1x4) blocked by an actor for now @5,9
+[5s real | 17s game] ch1 lv1 road 24,9 World goal=npc:road:n:donkey hp=56/56 fights=0 err=0
+[6s real | 22s game] ch1 lv1 road 31,9 Battle goal=trig:road:t:1 hp=56/56 fights=1 err=0
+[11s real | 40s game] ch1 lv1 road 31,9 Battle goal=trig:road:t:1 hp=49/56 fights=1 err=0
+[14s real | 52s game] ch1 lv1 road 41,10 World goal=npc:road:n:donkey hp=49/56 fights=1 err=0
+[15s real | 57s game] ch1 lv1 road 16,9 World goal=npc:road:n:lm_bigtree1 hp=49/56 fights=1 err=0
+[17s real | 62s game] ch1 lv1 wrong1 30,7 World goal=edge:road:e:3 hp=49/56 fights=1 err=0
+[18s real | 68s game] ch1 lv1 wrong1 10,6 World goal=edge:wrong1:e:0 hp=49/56 fights=1 err=0
+[20s real | 72s game] ch1 lv1 wrong2 24,7 World goal=npc:wrong2:n:ang2 hp=49/56 fights=1 err=0
+[21s real | 77s game] ch1 lv1 wrong2 22,5 World goal=edge:wrong2:e:3 hp=49/56 fights=1 err=0
+   !! WALK-STUCK [wrong2] cannot walk to 21,5 (heading to edge wrong2:e:0 tile 2,6); tile centre is free @22,5 px=357.8,95.2 dir=left leftBlocked=true rightBlocked=false upBlocked=false downBlocked=false
+[23s real | 83s game] ch1 lv1 wrong1 15,7 World goal=npc:wrong1:n:ang1 hp=49/56 fights=1 err=0
+   !! WALK-STUCK [wrong2] cannot walk to 21,5 (heading to edge wrong2:e:3 tile 1,5); tile centre is free @22,5 px=357.8,95.2 dir=left leftBlocked=true rightBlocked=false upBlocked=false downBlocked=false
+[25s real | 89s game] ch1 lv1 road 12,6 World goal=npc:road:n:lm_bigtree1 hp=49/56 fights=1 err=0
+[26s real | 94s game] ch1 lv1 road 33,9 World goal=edge:road:e:2 hp=49/56 fights=1 err=0
+[28s real | 98s game] ch1 lv1 roadb 14,8 World goal=edge:roadb:e:1 hp=49/56 fights=1 err=0
+[29s real | 103s game] ch1 lv1 bethlehem 2,11 World goal=edge:roadb:e:1 hp=49/56 fights=1 err=0
+[31s real | 107s game] ch1 lv1 bethlehem 19,14 World goal=npc:bethlehem:n:kid hp=49/56 fights=1 err=0
+[33s real | 112s game] ch1 lv1 bethlehem 33,7 World goal=npc:bethlehem:n:door2n hp=49/56 fights=1 err=0
+[34s real | 117s game] ch1 lv1 bethlehem 25,11 World goal=npc:bethlehem:n:kid hp=49/56 fights=1 err=0
+[36s real | 122s game] ch1 lv1 bethlehem 21,8 World goal=npc:bethlehem:n:inn1n hp=49/56 fights=1 err=0
+[37s real | 127s game] ch1 lv1 bethlehem 31,11 World goal=npc:bethlehem:n:door2n hp=49/56 fights=1 err=0
+[39s real | 132s game] ch1 lv1 bethlehem 36,10 World goal=npc:bethlehem:n:stableSign hp=49/56 fights=1 err=0
+[40s real | 137s game] ch1 lv1 bethlehem 37,21 World goal=trig:bethlehem:t:5 hp=49/56 fights=1 err=0
+[42s real | 141s game] ch1 lv1 bethlehem 42,19 World goal=trig:bethlehem:t:5 hp=56/56 fights=1 err=0
+[43s real | 147s game] ch1 lv1 bethlehem 42,19 Battle goal=trig:bethlehem:t:5 hp=56/56 fights=2 err=0
+[46s real | 160s game] ch1 lv1 house 8,4 World goal=trig:house:t:1 hp=82/82 fights=2 err=0
+[49s real | 176s game] ch1 lv1 house 12,7 World goal=npc:house:n:host hp=108/108 fights=2 err=0
+[51s real | 183s game] ch1 lv1 house 12,4 Battle goal=npc:house:n:bed hp=108/108 fights=3 err=0
+[57s real | 211s game] ch1 lv1 house 12,4 Battle goal=npc:house:n:bed hp=75/108 fights=3 err=0
+[68s real | 255s game] ch1 lv1 house 12,4 Battle goal=npc:house:n:bed hp=64/108 fights=3 err=0
+[69s real | 261s game] ch1 lv1 house 12,4 Battle goal=npc:house:n:bed hp=53/108 fights=3 err=0
+[71s real | 268s game] ch1 lv1 house 12,4 Battle goal=npc:house:n:bed hp=38/108 fights=3 err=0
+[72s real | 281s game] ch1 lv1 house 12,4 DashGame goal=npc:house:n:bed hp=108/108 fights=3 err=0
+[75s real | 301s game] ch2 lv1 jordan 3,13 World goal=trig:jordan:t:0 hp=40/40 fights=3 err=0
+[77s real | 307s game] ch2 lv1 jordan 11,13 Battle goal=trig:jordan:t:0 hp=40/40 fights=4 err=0
+[84s real | 344s game] ch2 lv1 jordan 21,16 World goal=npc:jordan:n:tax hp=40/40 fights=4 err=0
+[86s real | 349s game] ch2 lv1 jordan 19,6 World goal=npc:jordan:n:fireJ hp=40/40 fights=4 err=0
+[88s real | 354s game] ch2 lv1 jordan 27,21 World goal=npc:jordan:n:baptist hp=40/40 fights=4 err=0
+[89s real | 359s game] ch2 lv1 jordan 32,13 World goal=npc:jordan:n:baptist hp=40/40 fights=4 err=0
+[91s real | 375s game] ch2 lv1 jordan 29,13 LocustGame goal=npc:jordan:n:baptist hp=40/40 fights=4 err=0
+[92s real | 386s game] ch2 lv1 jordan 26,8 World goal=npc:jordan:n:pilgrim hp=96/96 fights=4 err=0
+[94s real | 391s game] ch2 lv1 jordan 29,11 World goal=npc:jordan:n:baptist hp=96/96 fights=4 err=0
+[95s real | 396s game] ch2 lv1 jordan 38,20 Battle goal=trig:jordan:t:1 hp=96/96 fights=5 err=0
+[97s real | 403s game] ch2 lv1 jordan 38,20 Battle goal=trig:jordan:t:1 hp=89/96 fights=5 err=0
+[98s real | 411s game] ch2 lv1 jordan 38,20 Battle goal=trig:jordan:t:1 hp=61/96 fights=5 err=0
+[105s real | 438s game] ch2 lv1 jordan 31,14 World goal=npc:jordan:n:baptist hp=97/132 fights=5 err=0
+[106s real | 443s game] ch2 lv1 jordan 22,19 World goal=npc:jordan:n:lm_bigtree1 hp=132/132 fights=5 err=0
+[108s real | 448s game] ch2 lv1 jordan 22,7 World goal=npc:jordan:n:gq_jordan hp=132/132 fights=5 err=0
+[109s real | 453s game] ch2 lv1 jordan 40,12 World goal=edge:jordan:e:2 hp=132/132 fights=5 err=0
+[111s real | 458s game] ch2 lv1 wild 7,11 World goal=trig:wild:t:0 hp=132/132 fights=5 err=0
+[112s real | 465s game] ch2 lv1 wild 7,11 Battle goal=trig:wild:t:0 hp=132/132 fights=6 err=0
+[114s real | 472s game] ch2 lv1 wild 7,11 World goal=trig:wild:t:0 hp=125/132 fights=6 err=0
+[115s real | 476s game] ch2 lv1 wild 3,13 World goal=npc:wild:n:gg_hermit hp=40/40 fights=6 err=0
+[120s real | 479s game] ch2 lv1 wild 14,13 World goal=npc:wild:n:lm_bigrock2 hp=40/40 fights=6 err=0
+[122s real | 483s game] ch2 lv1 wild 25,13 World goal=edge:wild:e:2 hp=40/40 fights=6 err=0
+[123s real | 489s game] ch2 lv1 wild10 17,8 World goal=trig:wild10:t:3 hp=40/40 fights=6 err=0
+[125s real | 496s game] ch2 lv1 wild10 18,8 Battle goal=trig:wild10:t:3 hp=40/40 fights=7 err=0
+[126s real | 505s game] ch2 lv1 wild10 18,8 Battle goal=trig:wild10:t:3 hp=26/40 fights=7 err=0
+[128s real | 511s game] ch2 lv1 wild20 3,7 World goal=edge:wild10:e:1 hp=26/40 fights=7 err=0
+[129s real | 516s game] ch2 lv1 wild20 18,7 World goal=trig:wild20:t:3 hp=32/40 fights=7 err=0
+[132s real | 526s game] ch2 lv1 wild30 7,7 World goal=edge:wild30:e:1 hp=38/40 fights=7 err=0
+[134s real | 531s game] ch2 lv1 wild40 3,16 World goal=edge:wild30:e:1 hp=38/40 fights=7 err=0
+[135s real | 536s game] ch2 lv1 wild40 24,13 World goal=trig:wild40:t:2 hp=38/40 fights=7 err=0
+[137s real | 542s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=34/40 fights=8 err=0
+[139s real | 549s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=30/40 fights=8 err=0
+[140s real | 556s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=26/40 fights=8 err=0
+[142s real | 564s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=22/40 fights=8 err=0
+[143s real | 571s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=18/40 fights=8 err=0
+[145s real | 579s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=14/40 fights=8 err=0
+[146s real | 586s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=17/40 fights=8 err=0
+[148s real | 594s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=31/40 fights=8 err=0
+[149s real | 602s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=27/40 fights=8 err=0
+[151s real | 610s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=23/40 fights=8 err=0
+[152s real | 618s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=19/40 fights=8 err=0
+[154s real | 627s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=15/40 fights=8 err=0
+[155s real | 635s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=40/40 fights=8 err=0
+[157s real | 643s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=36/40 fights=8 err=0
+[158s real | 651s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=32/40 fights=8 err=0
+[160s real | 659s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=24/40 fights=8 err=0
+[161s real | 667s game] ch2 lv1 wild40 31,10 Battle goal=trig:wild40:t:2 hp=20/40 fights=8 err=0
+   !! MERCY-STUCK [wild40] could not spare satan within 18 rounds (mercy 0/100); fighting instead
+[189s real | 812s game] ch2 lv4 wild40 31,10 World goal=trig:wild40:t:2 hp=58/58 fights=8 err=0
+[190s real | 826s game] ch3 lv4 wild 11,11 Card goal=trig:wild40:t:2 hp=182/182 fights=8 err=0
+   !! HALT [wild] chapter 3 reached
+
+=== stopped: chapter 3 reached
+report written to debug/bot/ch12-mercy.json
+
+BATTLES (8):
+  ch1 road thief [mercy] -> spare turns=4 hp 56->49/56
+  ch1 bethlehem wolf [mercy] -> spare turns=2 hp 56->56/56
+  ch1 house herod [mercy] -> survive turns=12 hp 108->54/108
+  ch2 jordan pharisee [mercy] -> spare turns=5 hp 40->40/40
+  ch2 jordan pelican [mercy] -> spare turns=6 hp 96->61/96
+  ch2 wild jackal [mercy] -> spare turns=2 hp 132->125/132
+  ch2 wild10 scorpion [mercy] -> spare turns=3 hp 40->26/40
+  ch2 wild40 satan [fight] -> win turns=32 hp 38->38/40
+
+MAPS visited: road, wrong1, wrong2, roadb, bethlehem, house, jordan, wild, wild10, wild20, wild30, wild40
+
+JS errors: 0

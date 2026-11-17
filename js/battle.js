@@ -50,7 +50,6 @@ const P = {
   aim(o = {}) { const { rate = 1.4, spd = 70, dur = 5.5, w = 140, h = 76 } = o; return { dur, box: [w, h], tick(b, t, dt) { b.every('a', 1 / rate, dt, () => { const s = rint(0, 2); const x = s === 0 ? rnd(0, w) : s === 1 ? -4 : w + 4, y = s === 0 ? -4 : rnd(0, h); const a = Math.atan2(b.soul.y - y, b.soul.x - x); b.spawn({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd }); }); } }; },
   sweep(o = {}) { const { iv = 1.15, spd = 42, gap = 30, dur = 6, w = 150, h = 76 } = o; return { dur, box: [w, h], tick(b, t, dt) { b.every('a', iv, dt, () => { const gx = rnd(10, w - gap - 10); for (let x = 4; x < w; x += 9) if (x < gx || x > gx + gap) b.spawn({ x, y: -4, vy: spd }); }); } }; },
   side(o = {}) { const { iv = 1.2, spd = 45, gap = 26, dur = 6, w = 150, h = 76 } = o; let k = 0; return { dur, box: [w, h], tick(b, t, dt) { b.every('a', iv, dt, () => { k++; const gy = rnd(8, h - gap - 8), from = k % 2 ? -4 : w + 4; for (let y = 4; y < h; y += 9) if (y < gy || y > gy + gap) b.spawn({ x: from, y, vx: (k % 2 ? 1 : -1) * spd }); }); } }; },
-  spiral(o = {}) { const { rate = 13, spd = 38, dur = 6, w = 120, h = 76, arms = 2 } = o; let a = 0; return { dur, box: [w, h], tick(b, t, dt) { b.every('a', 1 / rate, dt, () => { a += .55; for (let i = 0; i < arms; i++) { const q = a + i * Math.PI * 2 / arms; b.spawn({ x: w / 2, y: h / 2, vx: Math.cos(q) * spd, vy: Math.sin(q) * spd }); } }); } }; },
   bounce(o = {}) { const { n = 4, spd = 50, dur = 6, w = 130, h = 76 } = o; return { dur, box: [w, h], init(b) { for (let i = 0; i < n; i++) { const a = rnd(0, 6.28); b.spawn({ x: rnd(10, w - 10), y: rnd(6, 30), vx: Math.cos(a) * spd, vy: Math.sin(a) * spd + 10, r: 4, bounce: true }); } }, tick() { } }; },
   bars(o = {}) { const { iv = 1.5, spd = 50, dur = 6, w = 140, h = 76, kind = 'blue' } = o; let k = 0; return { dur, box: [w, h], tick(b, t, dt) { b.every('a', iv, dt, () => { k++; b.spawn({ x: 0, y: -10, w, h: 9, vy: spd, kind: (kind === 'mix' ? (k % 2 ? 'blue' : 'orange') : kind), rect: true }); }); b.every('b', iv * 1.6, dt, () => b.spawn({ x: rnd(8, w - 8), y: -4, vy: spd })); } }; },
   ring(o = {}) { const { iv = 1.25, spd = 44, dur = 6, w = 140, h = 76, n = 14 } = o; return { dur, box: [w, h], tick(b, t, dt) { b.every('a', iv, dt, () => { const cx = rnd(24, w - 24), cy = rnd(10, 26), off = rnd(0, 6.28); for (let i = 0; i < n; i++) { const a = off + i * 6.283 / n; b.spawn({ x: cx, y: cy, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd }); } }); } }; },
@@ -162,7 +161,7 @@ class Battle {
     this.ehpMax = Math.max(def.hp, Math.round(perRound * rounds * .8)); this.ehp = this.ehpMax; this.mercyMul = clamp((100 / rounds) / (pn * 32), .1, .8);   /* every member acts each round, so what ONE act is worth shrinks with the party: a fight keeps its length (~4 rounds, ~10 for bosses) */ this.diff = 1 + .18 * (pn - 1); this.spdMul = 1 + .05 * (pn - 1);
     this.mercy = 0; this.turn = 0; this.t = 0; this.cd = {}; this.status = { slow: 0, guard: 0, wide: 0 };
     this.flags = {}; this.over = null; this.mode = { type: 'none' }; this.text = null; this.speech = null;
-    this.bul = []; this.acc = {}; this.soul = { x: 70, y: 38, inv: 0, moved: false }; this.pat = null; this.patT = 0;
+    this.bul = []; this.extra = []; this.acc = {}; this.soul = { x: 70, y: 38, inv: 0, moved: false }; this.pat = null; this.patT = 0;
     const mw = Math.min(SW - 40, 440); this.main = { x: Math.round(160 - mw / 2), y: 190, w: mw, h: 48 }; this.bx = { ...this.main }; this.bt = { ...this.main };
     this.cmdIdx = 0; this.shake = 0; this.flash = 0; this.dmgN = []; this.hpShow = 0; this.fx = null; this.eAlpha = 1; this.sprite = def.art; this.stage = def.stage || stageOf(def); this.gray = 0;
     this.goT = 0; this.tp = 0; this.cur = 0; this.fightCount = 0;
@@ -306,7 +305,7 @@ class Battle {
     const pat = mk(); this.pat = pat; this.patT = 0; this.acc = {}; this.bul = [];
     let [w, h] = pat.box; if (this.status.wide > 0) { w += 36; h = Math.min(Math.max(76, h), h + 8); this.status.wide--; }
     pat.box = [w, h]; this.bt = { x: 160 - w / 2, y: 138 - h, w, h }; this.bx = { ...this.bt };
-    this.soul.x = w / 2; this.soul.y = h / 2; this.soul.inv = .4; this.boxW = w; this.boxH = h;
+    this.soul.x = w / 2; this.soul.y = h / 2; this.soul.inv = .4; this.boxW = w; this.boxH = h; this.extra = [];
     if (pat.init) pat.init(this);
     const slow = this.status.slow > 0 ? .62 : 1; if (this.status.slow > 0) this.status.slow--; this.slowMul = slow;
     await new Promise(res => { this.mode = { type: 'bullets', res }; });
@@ -409,12 +408,15 @@ class Battle {
       } else { m.t += dt; if (m.t > .55) { this.mode = { type: 'none' }; m.res(m.acc); } }    } else if (m.type === 'bullets') this.updateBullets(dt);
     else if (m.type === 'dead') { this.goT += dt; if (this.goT > 2.5 && Input.pressed('ok')) m.res(); }
   }
+  stepSoul(dir, sp, dt) {   // the ordinary free movement (patterns that override movement can still call it)
+    const s = this.soul, l = Math.hypot(dir.x, dir.y) || 1;
+    s.x = clamp(s.x + dir.x / l * sp * dt, 4, this.boxW - 4); s.y = clamp(s.y + dir.y / l * sp * dt, 4, this.boxH - 4);
+  }
   updateBullets(dt) {
     const m = this.mode, pat = this.pat; this.patT += dt; const s = this.soul;
     const dir = Input.dir(); const sp = (Input.held('cancel') ? 38 : 78);
     s.moved = !!(dir.x || dir.y);
-    const l = Math.hypot(dir.x, dir.y) || 1;
-    s.x = clamp(s.x + dir.x / l * sp * dt, 4, this.boxW - 4); s.y = clamp(s.y + dir.y / l * sp * dt, 4, this.boxH - 4);
+    if (pat.move) pat.move(this, dt, dir, sp); else this.stepSoul(dir, sp, dt);   // a pattern can take over the heart (shield, web, twin hearts, current...)
     if (pat.tick) pat.tick(this, this.patT, dt);
     const sm = (this.slowMul || 1) * this.spdMul;
     for (const b of this.bul) {
@@ -427,9 +429,11 @@ class Battle {
       b.x += b.vx * dt * sm; b.y += b.vy * dt * sm;
       if (b.bounce) { if (b.x < 4 || b.x > this.boxW - 4) b.vx *= -1; if (b.y < 4 || b.y > this.boxH - 4) b.vy *= -1; b.x = clamp(b.x, 3, this.boxW - 3); b.y = clamp(b.y, 3, this.boxH - 3); }
       if (b.kind === 'warn' || b.kind === 'fake') continue;
-      let hit;
-      if (b.rect) hit = s.x > b.x - 2 && s.x < b.x + b.w + 2 && s.y > b.y - 2 && s.y < b.y + b.h + 2;
-      else { const dd = Math.hypot(s.x - b.x, s.y - b.y); hit = dd < b.r + 2; if (!hit && !b.grazed && dd < b.r + 9) { b.grazed = true; this.tp = Math.min(100, this.tp + 1.6); } }
+      let hit = false;
+      for (const q of (this.extra.length ? [s, ...this.extra] : [s])) {   // extra hearts (Two by Two) are hit by the same bullets
+        if (b.rect) { if (q.x > b.x - 2 && q.x < b.x + b.w + 2 && q.y > b.y - 2 && q.y < b.y + b.h + 2) hit = true; }
+        else { const dd = Math.hypot(q.x - b.x, q.y - b.y); if (dd < b.r + 2) hit = true; else if (!hit && !b.grazed && dd < b.r + 9) { b.grazed = true; this.tp = Math.min(100, this.tp + 1.6); } }
+      }
       if (hit && b.kind === 'good') { b.dead = true; this.tp = Math.min(100, this.tp + (b.v || 4)); Sound.sfx('heal'); continue; }
       if (hit && !s.inv && !(b.kind === 'blue' && !s.moved) && !(b.kind === 'orange' && s.moved)) this.hurt();
     }
@@ -501,6 +505,7 @@ class Battle {
     ctx.save(); ctx.beginPath(); ctx.rect(bx.x + 2, bx.y + 2, bx.w - 4, bx.h - 4); ctx.clip();
     if (m.type === 'bullets') {
       ctx.translate(bx.x, bx.y);
+      const pat = this.pat; if (pat && pat.pre) pat.pre(ctx, this);
       for (const b of this.bul) {
         if (b.delay > 0) { if (b.ghost) { ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(Math.round(b.x) - 2, Math.round(b.y) - 2, 5, 5); } continue; }
         if (b.kind === 'warn') {
@@ -511,12 +516,14 @@ class Battle {
           } else { ctx.fillStyle = Math.floor(this.t * 16) % 2 ? 'rgba(255,255,255,.28)' : 'rgba(255,70,70,.3)'; ctx.fillRect(b.x, b.y, b.w, b.h); }
           continue;
         }
+        if (b.draw) { b.draw(ctx, b, this.t); continue; }
         ctx.fillStyle = b.kind === 'blue' ? '#2af' : b.kind === 'orange' ? '#f90' : b.kind === 'good' ? '#ffd23a' : b.kind === 'fake' ? 'rgba(255,255,255,.3)' : (b.col || '#fff');
         if (b.rect) ctx.fillRect(b.x, b.y, b.w, b.h);
         else if (b.shape && b.kind === 'white' && !b.col) drawBShape(b.shape, b.x, b.y, b.r, Math.atan2(b.vy, b.vx), this.t, b);
         else { const x = Math.round(b.x), y = Math.round(b.y), r = Math.round(b.r); ctx.fillRect(x - r + 1, y - r, 2 * r - 1, 2 * r + 1); ctx.fillRect(x - r, y - r + 1, 2 * r + 1, 2 * r - 1); }
       }
-      const s = this.soul; if (!s.inv || Math.floor(this.t * 20) % 2) heart(Math.round(s.x - 3.5), Math.round(s.y - 3), '#f00');
+      const s = this.soul, hc = (pat && pat.heart) || '#f00'; if (!s.inv || Math.floor(this.t * 20) % 2) for (const q of [s, ...this.extra]) heart(Math.round(q.x - 3.5), Math.round(q.y - 3), hc);
+      if (pat && pat.post) pat.post(ctx, this);
     } else this.drawContent(m, bx);
     ctx.restore();
     // ---- party panels ----

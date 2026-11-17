@@ -1,0 +1,106 @@
+﻿[2s real | 10s game] ch3 lv5 cana 8,10 WineGame goal=trig:cana:t:0 hp=220/220 fights=0 err=0
+[3s real | 24s game] ch3 lv5 cana 8,10 World goal=trig:cana:t:0 hp=220/220 fights=0 err=0
+[5s real | 31s game] ch3 lv5 cana 8,10 Battle goal=trig:cana:t:0 hp=220/220 fights=1 err=0
+[9s real | 63s game] ch3 lv5 cana 8,10 World goal=trig:cana:t:0 hp=211/220 fights=1 err=0
+[11s real | 70s game] ch3 lv5 cana 16,9 Dialog goal=npc:cana:n:jar3 hp=220/220 fights=1 err=0
+[12s real | 76s game] ch3 lv5 cana 17,5 World goal=npc:cana:n:gt5 hp=220/220 fights=1 err=0
+[14s real | 83s game] ch3 lv5 cana 19,16 World goal=npc:cana:n:lm_jars60 hp=220/220 fights=1 err=0
+[15s real | 89s game] ch3 lv5 canaroad 35,10 World goal=npc:canaroad:n:signC hp=220/220 fights=1 err=0
+[17s real | 95s game] ch3 lv5 canaroad 22,16 World goal=npc:canaroad:n:lm_bigolive1 hp=220/220 fights=1 err=0
+[18s real | 101s game] ch3 lv5 canaroad 20,12 World goal=npc:canaroad:n:lm_watchtower2 hp=220/220 fights=1 err=0
+[20s real | 109s game] ch3 lv5 canaroad 12,6 World goal=edge:canaroad:e:2 hp=220/220 fights=1 err=0
+[21s real | 117s game] ch3 lv5 galilee 25,20 World goal=npc:galilee:n:lm_netrack1 hp=220/220 fights=1 err=0
+[23s real | 125s game] ch3 lv5 galilee 21,6 World goal=npc:galilee:n:fireG hp=220/220 fights=1 err=0
+[24s real | 134s game] ch3 lv5 nazarethroad 30,8 World goal=trig:nazarethroad:t:2 hp=220/220 fights=1 err=0
+[26s real | 143s game] ch3 lv5 nazarethroad 22,11 Battle goal=trig:nazarethroad:t:1 hp=220/220 fights=2 err=0
+   !! GOAL-LOOP [nazarethroad] npc nazarethroad:n:signB: another script interrupted the walk 4 times (a trigger zone that fires every time you pass, probably on top of it) @28,8
+[32s real | 185s game] ch3 lv6 nazarethroad 32,13 World goal=npc:nazarethroad:n:signN hp=242/242 fights=2 err=0
+[33s real | 194s game] ch3 lv6 nazarethroad 22,8 World goal=npc:nazarethroad:n:nb4 hp=242/242 fights=2 err=0
+   !! LOOP [nazarethroad] same dialogue opened 6 times in one visit: "The crowd once drove him to this edge. He simply walked through the mi" @30,5
+   !! GOAL-LOOP [nazarethroad] npc nazarethroad:n:signB: another script interrupted the walk 4 times (a trigger zone that fires every time you pass, probably on top of it) @28,8
+[35s real | 202s game] ch3 lv6 nazarethroad 25,11 World goal=edge:nazarethroad:e:0 hp=242/242 fights=2 err=0
+[36s real | 209s game] ch3 lv6 galilee 20,17 World goal=npc:galilee:n:boat hp=242/242 fights=2 err=0
+[38s real | 218s game] ch3 lv6 galilee 28,6 World goal=npc:galilee:n:gq_galilee hp=242/242 fights=2 err=0
+[40s real | 228s game] ch3 lv6 zebedee 3,3 World goal=npc:zebedee:n:shelf hp=242/242 fights=2 err=0
+[41s real | 239s game] ch3 lv6 galilee 22,11 World goal=edge:galilee:e:3 hp=242/242 fights=2 err=0
+[43s real | 248s game] ch3 lv6 canaroad 18,13 World goal=npc:canaroad:n:lm_bigolive1 hp=242/242 fights=2 err=0
+[44s real | 256s game] ch3 lv6 canaroad 30,11 World goal=npc:canaroad:n:gR2 hp=242/242 fights=2 err=0
+[46s real | 264s game] ch3 lv6 cana 10,8 World goal=npc:cana:n:gt0 hp=242/242 fights=2 err=0
+[47s real | 272s game] ch3 lv6 cana 15,12 World goal=npc:cana:n:chat1 hp=242/242 fights=2 err=0
+[49s real | 280s game] ch3 lv6 cana 15,5 World goal=npc:cana:n:gt5 hp=242/242 fights=2 err=0
+[50s real | 286s game] ch3 lv6 grainfields 2,10 World goal=edge:cana:e:1 hp=242/242 fights=2 err=0
+[52s real | 294s game] ch3 lv6 grainfields 26,9 World goal=npc:grainfields:n:pharG1 hp=242/242 fights=2 err=0
+[53s real | 302s game] ch3 lv6 grainfields 11,9 World goal=edge:grainfields:e:1 hp=242/242 fights=2 err=0
+[55s real | 309s game] ch3 lv6 capernaum 9,12 World goal=npc:capernaum:n:fireCa hp=242/242 fights=2 err=0
+[56s real | 318s game] ch3 lv6 peterhouse 10,9 Battle goal=trig:capernaum:t:0 hp=242/242 fights=3 err=0
+[61s real | 352s game] ch3 lv7 peterhouse 10,10 World goal=trig:capernaum:t:0 hp=264/264 fights=3 err=0
+[62s real | 360s game] ch3 lv7 peterhouse 14,5 World goal=- hp=264/264 fights=3 err=0
+[64s real | 370s game] ch3 lv7 capernaum 24,12 World goal=npc:capernaum:n:gq_capernaum hp=264/264 fights=3 err=0
+[65s real | 378s game] ch3 lv7 capernaum 35,17 Battle goal=trig:capernaum:t:2 hp=264/264 fights=4 err=0
+[71s real | 422s game] ch3 lv7 capernaum 35,17 Battle goal=trig:capernaum:t:2 hp=219/264 fights=4 err=0
+[73s real | 433s game] ch3 lv7 capernaum 35,17 Battle goal=trig:capernaum:t:2 hp=224/264 fights=4 err=0
+[82s real | 493s game] ch4 lv9 gerasalanding 24,8 World goal=npc:gerasalanding:n:swineL hp=308/308 fights=4 err=0
+[83s real | 500s game] ch4 lv9 gerasalanding 7,12 World goal=npc:gerasalanding:n:boatL hp=308/308 fights=4 err=0
+[85s real | 508s game] ch4 lv9 gerasa 3,12 World goal=npc:gerasa:n:watcher2 hp=308/308 fights=4 err=0
+[86s real | 516s game] ch4 lv9 gerasa 16,11 Battle goal=trig:gerasa:t:2 hp=308/308 fights=5 err=0
+[90s real | 540s game] ch4 lv9 gerasa 16,11 Battle goal=trig:gerasa:t:2 hp=292/308 fights=5 err=0
+[93s real | 562s game] ch4 lv9 gerasa 16,11 Battle goal=trig:gerasa:t:2 hp=260/308 fights=5 err=0
+[97s real | 598s game] ch4 lv9 gerasa 16,11 Battle goal=trig:gerasa:t:2 hp=244/308 fights=5 err=0
+[99s real | 608s game] ch4 lv10 pasture 22,10 World goal=trig:gerasa:t:2 hp=330/330 fights=5 err=0
+[100s real | 615s game] ch4 lv10 gerasatown 18,11 World goal=trig:gerasa:t:2 hp=330/330 fights=5 err=0
+[102s real | 621s game] ch4 lv10 capstreet 12,11 World goal=npc:capstreet:n:cr0 hp=330/330 fights=5 err=0
+[103s real | 629s game] ch4 lv10 capstreet 34,11 World goal=npc:capstreet:n:cr0 hp=330/330 fights=5 err=0
+[105s real | 636s game] ch4 lv10 capstreet 20,12 World goal=npc:capstreet:n:cr3 hp=330/330 fights=5 err=0
+[106s real | 643s game] ch4 lv10 capstreet 10,15 World goal=edge:capstreet:e:2 hp=330/330 fights=5 err=0
+[108s real | 651s game] ch4 lv10 jairushouse 6,8 World goal=npc:jairushouse:n:flute2 hp=330/330 fights=5 err=0
+[109s real | 662s game] ch4 lv10 capstreet 34,9 World goal=edge:jairushouse:e:0 hp=330/330 fights=5 err=0
+[111s real | 669s game] ch4 lv10 hillside 10,6 World goal=npc:hillside:n:sit6 hp=330/330 fights=5 err=0
+   !! NPC-UNREACHABLE [hillside] boatH at 40,20 cannot be talked to from any reachable tile @2,12
+[112s real | 677s game] ch4 lv10 hillside 18,15 World goal=npc:hillside:n:sit37 hp=330/330 fights=5 err=0
+   !! NPC-UNREACHABLE [hillside] boatH at 40,20 cannot be talked to from any reachable tile @19,12
+[114s real | 684s game] ch4 lv10 hillside 6,18 World goal=- hp=330/330 fights=5 err=0
+   !! LOOP [hillside] same dialogue opened 6 times in one visit: "Is it true he will feed us? ...With THAT?" @14,16
+   !! LOOP [hillside] same dialogue opened 6 times in one visit: "Three days I have followed him. I brought a sandal. One sandal." @8,16
+   !! LOOP [hillside] same dialogue opened 6 times in one visit: "Sit in groups of fifty, he said. We are forty-nine. Somebody is missin" @6,15
+   !! LOOP [hillside] same dialogue opened 6 times in one visit: "The grass is so green. I did not know grass could be this green. I am " @6,18
+[115s real | 691s game] ch4 lv10 hillside 26,13 World goal=npc:hillside:n:boyN hp=330/330 fights=5 err=0
+   !! LOOP [hillside] same dialogue opened 6 times in one visit: "I came for the free bread. Do not tell the others. ...Oh, you are the " @12,18
+[117s real | 698s game] ch4 lv10 hillside 10,5 World goal=npc:hillside:n:sit9 hp=330/330 fights=5 err=0
+[122s real | 702s game] ch4 lv10 hillside 7,8 Dialog goal=npc:hillside:n:bk1 hp=330/330 fights=5 err=0
+[123s real | 710s game] ch4 lv10 hillside 29,6 World goal=npc:hillside:n:sit23 hp=330/330 fights=5 err=0
+   !! LOOP [hillside] same dialogue opened 6 times in one visit: "A basket of leftovers. Twelve baskets. One for each of the Twelve. (Ma" @10,8
+[125s real | 717s game] ch4 lv10 hillside 28,18 World goal=npc:hillside:n:signH hp=330/330 fights=5 err=0
+[126s real | 724s game] ch4 lv10 sea 6,8 World goal=trig:hillside:t:3 hp=330/330 fights=5 err=0
+[128s real | 745s game] ch4 lv10 sea 12,8 Dialog goal=trig:hillside:t:3 hp=330/330 fights=5 err=0
+[129s real | 751s game] ch4 lv10 gennesaret 20,6 World goal=npc:gennesaret:n:sickG3 hp=330/330 fights=5 err=0
+[131s real | 758s game] ch4 lv10 gennesaret 35,11 World goal=npc:gennesaret:n:signN hp=330/330 fights=5 err=0
+   !! LOOP [gennesaret] same dialogue opened 6 times in one visit: "A mat, a blanket, a very small cup of water. Whoever is on it is waiti" @28,8
+[133s real | 764s game] ch4 lv10 gennesaret 8,11 World goal=npc:gennesaret:n:boatG hp=330/330 fights=5 err=0
+[134s real | 772s game] ch4 lv10 gennesaret 31,14 World goal=edge:gennesaret:e:1 hp=330/330 fights=5 err=0
+[136s real | 780s game] ch4 lv10 northroad 20,9 World goal=npc:northroad:n:signR hp=330/330 fights=5 err=0
+[137s real | 788s game] ch4 lv10 northroad 38,7 World goal=npc:northroad:n:baker hp=330/330 fights=5 err=0
+[139s real | 796s game] ch4 lv10 northroad 11,15 World goal=npc:northroad:n:sh2 hp=330/330 fights=5 err=0
+[140s real | 804s game] ch4 lv10 northroad 38,11 World goal=edge:northroad:e:1 hp=330/330 fights=5 err=0
+[142s real | 812s game] ch4 lv10 caesarea 15,11 Card goal=trig:caesarea:t:3 hp=330/330 fights=5 err=0
+[143s real | 820s game] ch4 lv10 hermon 18,14 World goal=trig:hermon:t:1 hp=330/330 fights=5 err=0
+[145s real | 827s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=330/330 fights=6 err=0
+[148s real | 847s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=310/330 fights=6 err=0
+[154s real | 889s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=290/330 fights=6 err=0
+[155s real | 899s game] ch4 lv10 spiritfoot 21,11 Battle goal=trig:spiritfoot:t:1 hp=270/330 fights=6 err=0
+[158s real | 921s game] ch5 lv11 spiritfoot 21,11 Card goal=trig:spiritfoot:t:1 hp=352/352 fights=6 err=0
+   !! HALT [spiritfoot] chapter 5 reached
+
+=== stopped: chapter 5 reached
+report written to debug/bot/ch3b.json
+
+BATTLES (6):
+  ch3 cana guest [fight] -> win turns=2 hp 220->211/220
+  ch3 nazarethroad hometown [fight] -> win turns=2 hp 220->242/220
+  ch3 peterhouse scribe [fight] -> win turns=2 hp 242->264/242
+  ch3 capernaum storm [fight] -> win turns=8 hp 264->268/264
+  ch4 gerasa legion [fight] -> win turns=5 hp 308->266/308
+  ch4 spiritfoot spirit [fight] -> win turns=5 hp 330->292/330
+
+MAPS visited: cana, canaroad, galilee, nazarethroad, zebedee, grainfields, capernaum, peterhouse, gerasalanding, gerasa, capstreet, jairushouse, hillside, gennesaret, northroad, caesarea, hermon, spiritfoot
+
+JS errors: 0

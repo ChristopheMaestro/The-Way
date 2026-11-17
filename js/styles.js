@@ -15,13 +15,23 @@ const STYLES = {
   wild30: { pal: 'pale', fx: 'mist', deco: { 'x': 6, 'O': 3 } },
   wild40: { pal: 'height', fx: ['rays', 'mist'] },
   // chapter 3 — Galilee
-  galilee: { pal: 'galilee', fx: 'sparkle', deco: { 'Q': 7 }, near: { 'Q': '~' } },
-  cana: { pal: 'warm', fx: 'petals', deco: { 'H': 3, 'A': 3, 'F': 2 } },
-  capernaum: { pal: 'galilee', fx: 'sparkle', deco: { 'Q': 5, 'A': 2 }, near: { 'Q': '~' } },
-  // chapter 4 — tombs, bread, light
-  gerasa: { pal: 'tombs', fx: 'mist', deco: { 'M': 6, 'x': 5 } },
-  hillside: { pal: 'spring', fx: 'petals', deco: { 'a': 3, 'F': 3 } },
-  caesarea: { pal: 'holy', fx: 'rays', deco: { 'K': 3, 'o': 4 } },
+  galilee: { pal: 'galilee', fx: 'sparkle' },
+  cana: { pal: 'warm', fx: 'petals' },
+  capernaum: { pal: 'galilee', fx: 'sparkle' },
+  nazarethroad: { pal: 'warm', fx: 'petals' },
+  canaroad: { pal: 'spring', fx: 'petals' },
+  grainfields: { pal: 'galilee', fx: 'dust' },  // chapter 4 — tombs, bread, light
+  gerasalanding: { pal: 'galilee', fx: 'sparkle' },
+  gerasa: { pal: 'tombs', fx: 'mist' },
+  pasture: { pal: 'galilee', fx: 'dust' },
+  gerasatown: { pal: 'warm', fx: 'dust' },
+  capstreet: { pal: 'galilee', fx: 'sparkle' },
+  hillside: { pal: 'spring', fx: 'petals' },
+  gennesaret: { pal: 'galilee', fx: 'sparkle' },
+  northroad: { pal: 'spring', fx: 'petals' },
+  caesarea: { pal: 'holy', fx: 'rays' },
+  hermon: { pal: 'holy', fx: ['rays', 'mist'] },
+  spiritfoot: { pal: 'galilee', fx: 'dust' },
   // chapter 5
   shore5: { pal: 'galilee', fx: 'sparkle', deco: { 'Q': 5 } },
   nain: { pal: 'warm', fx: 'dust', deco: { 'A': 3, 'H': 2 }, swap: { 'm': 'l' } },
@@ -133,8 +143,7 @@ const RELAX = new Set(['sycamore', 'jars6', 'taxbooth', 'mustard', 'preach', 'ba
 const BIGS = {
   /* the story landmarks are listed last on purpose: they never move the older ones */
   road: [['bigtree', 1], ['fold', 1]], bethlehem: [['cypress', 2]], nazareth: [['bigolive', 1], ['well', 1]],
-  jordan: [['bigtree', 1]], wild: [['bigrock', 3]], wild10: [['bigrock', 2]], wild30: [['bigrock', 1]], galilee: [['bigtree', 1], ['netrack', 1]], capernaum: [['cypress', 2], ['taxbooth', 1]], cana: [['bigtree', 1], ['jars6', 1], ['watchtower', 1]],
-  gerasa: [['bigrock', 3]], hillside: [['bigtree', 1], ['tent', 1], ['fold', 1], ['watchtower', 1]], caesarea: [['bigtree', 1]], shore5: [['bigtree', 1], ['netrack', 1]], nain: [['cypress', 3]],
+  jordan: [['bigtree', 1]], wild: [['bigrock', 3]], wild10: [['bigrock', 2]], wild30: [['bigrock', 1]],shore5: [['bigtree', 1], ['netrack', 1]], nain: [['cypress', 3]],
   mount: [['bigtree', 2], ['preach', 1]], boatshore: [['bigtree', 1], ['netrack', 1]], hills6: [['bigtree', 1], ['tent', 1], ['mustard', 1], ['fold', 1]], jericho6: [['bigrock', 3]], soils: [['bigtree', 1]],
   samaria: [['tent', 1], ['bigrock', 2], ['well', 1]], jericho: [['bigpalm', 4], ['bigtree', 1], ['sycamore', 1]], bethany_road: [['cypress', 3]], bethany: [['cypress', 3], ['well', 1]],
   garden8: [['bigolive', 2]], tomb8: [['bigrock', 2]], olivet: [['bigolive', 2], ['barrenfig', 1], ['watchtower', 1]],
@@ -174,7 +183,7 @@ function placeLandmarks(d, id, keep, rn) {
 /* props must never wall anybody off: carve a way to every exit, trigger and NPC that ended up cut off */
 function ensureConnected(d) {
   const w = d.w, h = d.h, g = d.g, SOL = Spr.SOLID, walk = (x, y) => x >= 0 && y >= 0 && x < w && y < h && !SOL.has(g[y][x]);
-  const pts = [...(d.trig || []).map(t => [t.x + (t.w >> 1), t.y + (t.h >> 1)]), ...(d.npcs || []).filter(n => n.spr !== 'boat' && !n.unseen && !/^pas/.test(n.id || '')).map(n => [Math.round(n.x), Math.round(n.y)])].filter(([x, y]) => x >= 0 && y >= 0 && x < w && y < h);
+  const pts = [...(d.trig || []).map(t => [t.x + (t.w >> 1), t.y + (t.h >> 1)]), ...(d.npcs || []).filter(n => n.spr !== 'boat' && !n.big && !n.unseen && !/^pas/.test(n.id || '')).map(n => [Math.round(n.x), Math.round(n.y)])].filter(([x, y]) => x >= 0 && y >= 0 && x < w && y < h);
   const flood = (sx, sy) => { const seen = new Set([sy * w + sx]), q = [[sx, sy]]; while (q.length) { const [a, b] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = a + dx, ny = b + dy; if (walk(nx, ny) && !seen.has(ny * w + nx)) { seen.add(ny * w + nx); q.push([nx, ny]); } } } return seen; };
   let start = null; for (let y = 0; y < h && !start; y++) for (let x = 0; x < w; x++) if (g[y][x] === '=' && walk(x, y)) { start = [x, y]; break; }
   if (!start) return; let reach = flood(start[0], start[1]);

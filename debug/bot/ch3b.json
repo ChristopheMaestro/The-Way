@@ -1,0 +1,892 @@
+{
+ "status": {
+  "vt": 921,
+  "frames": 55265,
+  "ch": 5,
+  "lv": 11,
+  "scene": "Card",
+  "map": "spiritfoot",
+  "tile": "21,11",
+  "goal": "trig:spiritfoot:t:1",
+  "hp": "352/352",
+  "party": "jesus,andrew,peter,john",
+  "flags": 0,
+  "halted": "chapter 5 reached",
+  "errors": 0,
+  "battles": 6
+ },
+ "notes": [
+  {
+   "kind": "GOAL-LOOP",
+   "msg": "npc nazarethroad:n:signB: another script interrupted the walk 4 times (a trigger zone that fires every time you pass, probably on top of it)",
+   "t": 140,
+   "map": "nazarethroad",
+   "ch": 3,
+   "tile": "28,8"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"The crowd once drove him to this edge. He simply walked through the mi\"",
+   "t": 187.2,
+   "map": "nazarethroad",
+   "ch": 3,
+   "tile": "30,5"
+  },
+  {
+   "kind": "GOAL-LOOP",
+   "msg": "npc nazarethroad:n:signB: another script interrupted the walk 4 times (a trigger zone that fires every time you pass, probably on top of it)",
+   "t": 192.7,
+   "map": "nazarethroad",
+   "ch": 3,
+   "tile": "28,8"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "msg": "boatH at 40,20 cannot be talked to from any reachable tile",
+   "t": 664.4,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "2,12"
+  },
+  {
+   "kind": "NPC-UNREACHABLE",
+   "msg": "boatH at 40,20 cannot be talked to from any reachable tile",
+   "t": 675.9,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "19,12"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"Is it true he will feed us? ...With THAT?\"",
+   "t": 678.6,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "14,16"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"Three days I have followed him. I brought a sandal. One sandal.\"",
+   "t": 681.1,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "8,16"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"Sit in groups of fifty, he said. We are forty-nine. Somebody is missin\"",
+   "t": 681.8,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "6,15"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"The grass is so green. I did not know grass could be this green. I am \"",
+   "t": 683.5,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "6,18"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"I came for the free bread. Do not tell the others. ...Oh, you are the \"",
+   "t": 686.4,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "12,18"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"A basket of leftovers. Twelve baskets. One for each of the Twelve. (Ma\"",
+   "t": 703.4,
+   "map": "hillside",
+   "ch": 4,
+   "tile": "10,8"
+  },
+  {
+   "kind": "LOOP",
+   "msg": "same dialogue opened 6 times in one visit: \"A mat, a blanket, a very small cup of water. Whoever is on it is waiti\"",
+   "t": 755.9,
+   "map": "gennesaret",
+   "ch": 4,
+   "tile": "28,8"
+  },
+  {
+   "kind": "HALT",
+   "msg": "chapter 5 reached",
+   "t": 919.3,
+   "map": "spiritfoot",
+   "ch": 5
+  }
+ ],
+ "report": {
+  "maps": {
+   "cana": {
+    "visits": 2,
+    "talked": 56,
+    "trigs": 1,
+    "edges": 0
+   },
+   "canaroad": {
+    "visits": 2,
+    "talked": 24,
+    "trigs": 0,
+    "edges": 0
+   },
+   "galilee": {
+    "visits": 4,
+    "talked": 14,
+    "trigs": 0,
+    "edges": 0
+   },
+   "nazarethroad": {
+    "visits": 2,
+    "talked": 9,
+    "trigs": 3,
+    "edges": 0
+   },
+   "zebedee": {
+    "visits": 1,
+    "talked": 9,
+    "trigs": 0,
+    "edges": 0
+   },
+   "grainfields": {
+    "visits": 1,
+    "talked": 12,
+    "trigs": 1,
+    "edges": 0
+   },
+   "capernaum": {
+    "visits": 2,
+    "talked": 7,
+    "trigs": 2,
+    "edges": 0
+   },
+   "peterhouse": {
+    "visits": 1,
+    "talked": 8,
+    "trigs": 0,
+    "edges": 0
+   },
+   "gerasalanding": {
+    "visits": 1,
+    "talked": 9,
+    "trigs": 0,
+    "edges": 0
+   },
+   "gerasa": {
+    "visits": 1,
+    "talked": 5,
+    "trigs": 0,
+    "edges": 0
+   },
+   "capstreet": {
+    "visits": 2,
+    "talked": 12,
+    "trigs": 0,
+    "edges": 0
+   },
+   "jairushouse": {
+    "visits": 1,
+    "talked": 12,
+    "trigs": 0,
+    "edges": 0
+   },
+   "hillside": {
+    "visits": 1,
+    "talked": 87,
+    "trigs": 1,
+    "edges": 0
+   },
+   "gennesaret": {
+    "visits": 1,
+    "talked": 23,
+    "trigs": 0,
+    "edges": 0
+   },
+   "northroad": {
+    "visits": 1,
+    "talked": 12,
+    "trigs": 0,
+    "edges": 0
+   },
+   "caesarea": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 0,
+    "edges": 0
+   },
+   "hermon": {
+    "visits": 1,
+    "talked": 0,
+    "trigs": 0,
+    "edges": 0
+   },
+   "spiritfoot": {
+    "visits": 1,
+    "talked": 1,
+    "trigs": 0,
+    "edges": 0
+   }
+  },
+  "battles": [
+   {
+    "id": "guest",
+    "name": "Very Happy Guest",
+    "ch": 3,
+    "map": "cana",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 5,
+    "hpStart": 220,
+    "hpMax": 220,
+    "t0": 26.8,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 61.63333333333009,
+    "hpEnd": 211,
+    "mercy": 0
+   },
+   {
+    "id": "hometown",
+    "name": "Hometown Crowd",
+    "ch": 3,
+    "map": "nazarethroad",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 5,
+    "hpStart": 220,
+    "hpMax": 220,
+    "t0": 142.1,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 177.06666666665515,
+    "hpEnd": 242,
+    "mercy": 0
+   },
+   {
+    "id": "scribe",
+    "name": "Teacher of the Law",
+    "ch": 3,
+    "map": "peterhouse",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 6,
+    "hpStart": 242,
+    "hpMax": 242,
+    "t0": 315.8,
+    "result": "win",
+    "policy": "fight",
+    "boss": false,
+    "turns": 2,
+    "tEnd": 351.45000000004296,
+    "hpEnd": 264,
+    "mercy": 0
+   },
+   {
+    "id": "storm",
+    "name": "The Great Storm",
+    "ch": 3,
+    "map": "capernaum",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 7,
+    "hpStart": 264,
+    "hpMax": 264,
+    "t0": 376.8,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 8,
+    "tEnd": 486.1000000001997,
+    "hpEnd": 268,
+    "mercy": 0
+   },
+   {
+    "id": "legion",
+    "name": "Legion",
+    "ch": 4,
+    "map": "gerasa",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 9,
+    "hpStart": 308,
+    "hpMax": 308,
+    "t0": 515,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 5,
+    "tEnd": 603.9166666667254,
+    "hpEnd": 266,
+    "mercy": 0
+   },
+   {
+    "id": "spirit",
+    "name": "The Silent Spirit",
+    "ch": 4,
+    "map": "spiritfoot",
+    "party": [
+     "jesus",
+     "andrew",
+     "peter",
+     "john"
+    ],
+    "lv": 10,
+    "hpStart": 330,
+    "hpMax": 330,
+    "t0": 826.8,
+    "result": "win",
+    "policy": "fight",
+    "boss": true,
+    "turns": 5,
+    "tEnd": 917.9999999993274,
+    "hpEnd": 292,
+    "mercy": 0
+   }
+  ],
+  "choices": [
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "galilee",
+    "q": "",
+    "opts": [
+     "“Sell everything you have and give to the poor.”",
+     "“Lord, to whom shall we go? You have the words of eternal life.”",
+     "“Come, follow me, and I will send you out to fish for people.”"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "capernaum",
+    "q": "",
+    "opts": [
+     "“Blessed are those who have not seen and yet have believed.”",
+     "“I do believe; help me overcome my unbelief!”",
+     "“Truly I tell you, I have not found anyone in Israel with such great faith.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "hillside",
+    "q": "",
+    "opts": [
+     "“Here is a boy with five small barley loaves and two fish.”",
+     "“I am the bread of life. Whoever comes to me will never go hungry.”",
+     "“This is my body, given for you.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "caesarea",
+    "q": "* Peter answers...",
+    "opts": [
+     "“A very good carpenter.”",
+     "“A prophet, like the others.”",
+     "“You are the Messiah, the Son of the living God.”"
+    ],
+    "pick": 0
+   },
+   {
+    "map": "caesarea",
+    "q": "* Peter answers...",
+    "opts": [
+     "“A very good carpenter.”",
+     "“A prophet, like the others.”",
+     "“You are the Messiah, the Son of the living God.”"
+    ],
+    "pick": 1
+   },
+   {
+    "map": "caesarea",
+    "q": "* Peter answers...",
+    "opts": [
+     "“A very good carpenter.”",
+     "“A prophet, like the others.”",
+     "“You are the Messiah, the Son of the living God.”"
+    ],
+    "pick": 2
+   }
+  ],
+  "minis": [
+   {
+    "kind": "WineGame",
+    "ch": 3,
+    "map": "cana",
+    "t0": 1.4,
+    "plays": 0,
+    "res": "{\"served\":8,\"spills\":0}"
+   },
+   {
+    "kind": "BalanceGame",
+    "ch": 4,
+    "map": "sea",
+    "t0": 726.6,
+    "plays": 0,
+    "res": "{\"falls\":0}"
+   }
+  ],
+  "chapters": {
+   "3": {
+    "t": 0,
+    "lv": 5
+   },
+   "4": {
+    "t": 487.6,
+    "lv": 9
+   },
+   "5": {
+    "t": 919.3,
+    "lv": 11
+   }
+  },
+  "loops": [
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"The crowd once drove him to this edge. He simply walked through the mi\"",
+    "t": 187.2,
+    "map": "nazarethroad",
+    "ch": 3,
+    "tile": "30,5"
+   },
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"Is it true he will feed us? ...With THAT?\"",
+    "t": 678.6,
+    "map": "hillside",
+    "ch": 4,
+    "tile": "14,16"
+   },
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"Three days I have followed him. I brought a sandal. One sandal.\"",
+    "t": 681.1,
+    "map": "hillside",
+    "ch": 4,
+    "tile": "8,16"
+   },
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"Sit in groups of fifty, he said. We are forty-nine. Somebody is missin\"",
+    "t": 681.8,
+    "map": "hillside",
+    "ch": 4,
+    "tile": "6,15"
+   },
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"The grass is so green. I did not know grass could be this green. I am \"",
+    "t": 683.5,
+    "map": "hillside",
+    "ch": 4,
+    "tile": "6,18"
+   },
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"I came for the free bread. Do not tell the others. ...Oh, you are the \"",
+    "t": 686.4,
+    "map": "hillside",
+    "ch": 4,
+    "tile": "12,18"
+   },
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"A basket of leftovers. Twelve baskets. One for each of the Twelve. (Ma\"",
+    "t": 703.4,
+    "map": "hillside",
+    "ch": 4,
+    "tile": "10,8"
+   },
+   {
+    "kind": "LOOP",
+    "msg": "same dialogue opened 6 times in one visit: \"A mat, a blanket, a very small cup of water. Whoever is on it is waiti\"",
+    "t": 755.9,
+    "map": "gennesaret",
+    "ch": 4,
+    "tile": "28,8"
+   }
+  ],
+  "talks": {
+   "cana": [
+    "srv1",
+    "dance2",
+    "dance1",
+    "marymom",
+    "g1",
+    "chat1",
+    "chat2",
+    "jar3",
+    "gt4",
+    "gt_s1",
+    "groom",
+    "gt3",
+    "bride",
+    "jar2",
+    "gt2",
+    "gt_s0",
+    "jar1",
+    "gt0",
+    "gt1",
+    "gt5",
+    "gt6",
+    "gt7",
+    "srv2",
+    "carrier",
+    "dance3",
+    "steward",
+    "lm_bigtree1",
+    "lm_jars60",
+    "marymom",
+    "dance1",
+    "dance2",
+    "srv1",
+    "jar1",
+    "gt0",
+    "gt_s0",
+    "jar2",
+    "gt2",
+    "bride",
+    "gt3",
+    "groom",
+    "gt4",
+    "gt_s1",
+    "jar3",
+    "gt6",
+    "gt7",
+    "srv2",
+    "carrier",
+    "dance3",
+    "chat2",
+    "chat1",
+    "g1",
+    "lm_jars60",
+    "gt1",
+    "gt5",
+    "steward",
+    "lm_bigtree1"
+   ],
+   "canaroad": [
+    "gR3",
+    "signC",
+    "gR2",
+    "gR1",
+    "donkeyR",
+    "jarR1",
+    "winesell",
+    "lm_bigolive1",
+    "shepR",
+    "lm_well0",
+    "woman2",
+    "lm_watchtower2",
+    "woman2",
+    "lm_well0",
+    "lm_bigolive1",
+    "shepR",
+    "donkeyR",
+    "jarR1",
+    "winesell",
+    "gR1",
+    "gR2",
+    "gR3",
+    "signC",
+    "lm_watchtower2"
+   ],
+   "galilee": [
+    "vil1",
+    "boat2",
+    "lm_netrack1",
+    "boat",
+    "gq_galilee",
+    "lm_bigtree0",
+    "fireG",
+    "fireG",
+    "boat",
+    "lm_netrack1",
+    "boat2",
+    "vil1",
+    "lm_bigtree0",
+    "gq_galilee"
+   ],
+   "nazarethroad": [
+    "signN",
+    "nb1",
+    "nb3",
+    "lm_bigolive0",
+    "goatN",
+    "nb2",
+    "lm_fold1",
+    "signN",
+    "nb4"
+   ],
+   "zebedee": [
+    "hired2",
+    "jarZ1",
+    "jarZ2",
+    "salome",
+    "shelf",
+    "zebedee",
+    "fireZ",
+    "tableZ",
+    "hired1"
+   ],
+   "grainfields": [
+    "pluckA",
+    "pluckP",
+    "farmer",
+    "lm_watchtower0",
+    "lm_watchtower0",
+    "scare",
+    "pharG2",
+    "pharG1",
+    "signG",
+    "farmer",
+    "pluckP",
+    "pluckA"
+   ],
+   "capernaum": [
+    "fireCa",
+    "owner",
+    "cr2",
+    "cr1",
+    "fireCa",
+    "gq_capernaum",
+    "booth"
+   ],
+   "peterhouse": [
+    "goatP",
+    "tableP",
+    "mil",
+    "bedP",
+    "shelf",
+    "fireP",
+    "jarP1",
+    "jarP2"
+   ],
+   "gerasalanding": [
+    "fireL",
+    "boyL",
+    "signL",
+    "swineL",
+    "pigL",
+    "lm_netrack0",
+    "ferry",
+    "fisherG",
+    "boatL"
+   ],
+   "gerasa": [
+    "watcher1",
+    "watcher2",
+    "signT",
+    "lm_bigrock1",
+    "chain3"
+   ],
+   "capstreet": [
+    "cr0",
+    "mourn1",
+    "mourn2",
+    "flute",
+    "cr5",
+    "cr4",
+    "physician",
+    "cr3",
+    "cr2",
+    "cr1",
+    "signJ",
+    "boatJ"
+   ],
+   "jairushouse": [
+    "mourn5",
+    "flute2",
+    "tableJ",
+    "mourn3",
+    "mourn4",
+    "shelfJ",
+    "jairusH",
+    "mother",
+    "bedJ",
+    "shelfJ2",
+    "girl",
+    "fireJ"
+   ],
+   "hillside": [
+    "vendor",
+    "sit3",
+    "sit0",
+    "sit1",
+    "sit2",
+    "sit5",
+    "sit9",
+    "sit6",
+    "sit7",
+    "sit8",
+    "sit11",
+    "sit15",
+    "sit12",
+    "sit13",
+    "sit14",
+    "sit17",
+    "sit38",
+    "sit37",
+    "sit36",
+    "sit39",
+    "sit35",
+    "sit32",
+    "sit31",
+    "sit30",
+    "sit33",
+    "sit29",
+    "sit26",
+    "sit25",
+    "sit24",
+    "sit27",
+    "sit28",
+    "fireH",
+    "sit34",
+    "sit40",
+    "sit41",
+    "sit45",
+    "sit42",
+    "sit43",
+    "sit44",
+    "gq_hillside",
+    "boyN",
+    "lm_preach0",
+    "bk11",
+    "sit16",
+    "sit15",
+    "sit17",
+    "sit14",
+    "sit13",
+    "sit12",
+    "sit8",
+    "sit7",
+    "sit6",
+    "sit9",
+    "sit5",
+    "sit2",
+    "sit1",
+    "sit0",
+    "sit3",
+    "sit4",
+    "bk0",
+    "bk1",
+    "bk2",
+    "bk3",
+    "bk4",
+    "bk5",
+    "bk6",
+    "sit10",
+    "sit11",
+    "bk7",
+    "bk8",
+    "bk9",
+    "bk10",
+    "sit21",
+    "sit18",
+    "sit19",
+    "sit20",
+    "sit23",
+    "sit22",
+    "sit48",
+    "sit49",
+    "sit50",
+    "sit53",
+    "sit52",
+    "sit51",
+    "sit47",
+    "sit46",
+    "signH"
+   ],
+   "gennesaret": [
+    "matG4",
+    "sickG4",
+    "runner",
+    "sickG0",
+    "matG0",
+    "matG1",
+    "sickG1",
+    "matG2",
+    "sickG2",
+    "matG3",
+    "sickG3",
+    "queue",
+    "lm_netrack0",
+    "followed",
+    "mum",
+    "sickG6",
+    "matG6",
+    "matG7",
+    "sickG7",
+    "signN",
+    "sickG5",
+    "matG5",
+    "boatG"
+   ],
+   "northroad": [
+    "fireR",
+    "blind",
+    "signR",
+    "soldierR",
+    "lm_bigtree0",
+    "camelR",
+    "merch",
+    "baker",
+    "sh2",
+    "shepN",
+    "sh3",
+    "sh1"
+   ],
+   "caesarea": [
+    "fireC"
+   ],
+   "spiritfoot": [
+    "signF"
+   ]
+  }
+ },
+ "errors": [],
+ "why": "chapter 5 reached",
+ "args": {
+  "jump": "cana",
+  "lv": "5",
+  "stop": "5",
+  "timeout": "900",
+  "out": "debug/bot/ch3b.json",
+  "shot": "debug/bot/ch3b.png"
+ }
+}

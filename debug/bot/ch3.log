@@ -1,0 +1,32 @@
+﻿[2s real | 22s game] ch3 lv5 galilee 9,11 World goal=trig:galilee:t:0 hp=220/220 fights=0 err=0
+[3s real | 29s game] ch3 lv5 galilee 25,13 World goal=npc:galilee:n:gq_galilee hp=220/220 fights=0 err=0
+[5s real | 37s game] ch3 lv5 galilee 21,16 World goal=trig:galilee:t:2 hp=220/220 fights=0 err=0
+[6s real | 46s game] ch3 lv5 galilee 32,14 World goal=npc:galilee:n:lm_bigtree0 hp=220/220 fights=0 err=0
+[8s real | 55s game] ch3 lv5 galilee 29,20 World goal=npc:galilee:n:boat2 hp=220/220 fights=0 err=0
+[9s real | 64s game] ch3 lv5 galilee 14,8 World goal=npc:galilee:n:fireG hp=220/220 fights=0 err=0
+[11s real | 71s game] ch3 lv5 nazarethroad 30,5 World goal=trig:nazarethroad:t:2 hp=220/220 fights=0 err=0
+[12s real | 79s game] ch3 lv5 nazarethroad 22,11 Battle goal=trig:nazarethroad:t:1 hp=220/220 fights=1 err=0
+   !! GOAL-LOOP [nazarethroad] npc nazarethroad:n:signB: another script interrupted the walk 4 times (a trigger zone that fires every time you pass, probably on top of it) @28,8
+[18s real | 118s game] ch3 lv5 nazarethroad 23,15 World goal=npc:nazarethroad:n:nb2 hp=220/220 fights=1 err=0
+[20s real | 125s game] ch3 lv5 nazarethroad 28,7 World goal=npc:nazarethroad:n:signB hp=220/220 fights=1 err=0
+   !! LOOP [nazarethroad] same dialogue opened 6 times in one visit: "The crowd once drove him to this edge. He simply walked through the mi" @30,5
+[21s real | 133s game] ch3 lv5 nazarethroad 11,10 World goal=npc:nazarethroad:n:nb4 hp=220/220 fights=1 err=0
+   !! GOAL-LOOP [nazarethroad] npc nazarethroad:n:signB: another script interrupted the walk 4 times (a trigger zone that fires every time you pass, probably on top of it) @28,8
+[23s real | 140s game] ch3 lv5 nazarethroad 33,11 World goal=edge:nazarethroad:e:0 hp=220/220 fights=1 err=0
+[24s real | 147s game] ch3 lv5 galilee 23,20 World goal=npc:galilee:n:lm_netrack1 hp=220/220 fights=1 err=0
+[26s real | 156s game] ch3 lv5 galilee 25,11 World goal=npc:galilee:n:gq_galilee hp=220/220 fights=1 err=0
+[27s real | 164s game] ch3 lv5 canaroad 15,13 World goal=npc:canaroad:n:lm_bigolive1 hp=220/220 fights=1 err=0
+[29s real | 171s game] ch3 lv5 canaroad 25,10 World goal=npc:canaroad:n:gR1 hp=220/220 fights=1 err=0
+[30s real | 178s game] ch3 lv5 cana 4,10 World goal=trig:cana:t:0 hp=220/220 fights=1 err=0
+[32s real | 194s game] ch3 lv5 cana 8,10 WineGame goal=trig:cana:t:0 hp=220/220 fights=1 err=0
+   !! HALT [cana] minigame WineGame did not end within 4 virtual minutes
+
+=== stopped: minigame WineGame did not end within 4 virtual minutes
+report written to debug/bot/ch3.json
+
+BATTLES (1):
+  ch3 nazarethroad hometown [fight] -> win turns=2 hp 220->220/220
+
+MAPS visited: galilee, nazarethroad, canaroad, cana
+
+JS errors: 0

@@ -34,9 +34,13 @@ async function debugJump(j) {
   }
   else if (j === 'sea') { G.chapter = 4; G.roster = []; G.party = []; ['jesus', 'andrew', 'peter', 'john'].forEach(id => G.join(id)); W.followers = false; W.load('sea', 3, 8, 'right'); }
   else if (j === 'hillside' || j === 'caesarea' || j === 'spirit') {
-    G.chapter = 4; G.roster = []; G.party = []; ['jesus', 'andrew', 'peter', 'john', 'philip', 'nathanael', 'james', 'matthew'].forEach(id => G.join(id)); G.flags.legionDone = 1;
+    G.chapter = 4; G.roster = []; G.party = []; ['jesus', 'andrew', 'peter', 'john', 'philip', 'nathanael', 'james', 'matthew'].forEach(id => G.join(id)); G.flags.legionDone = G.flags.pigsGone = G.flags.townDone = 1;
     if (j === 'hillside') W.load('hillside', 2, 12, 'right');
-    else { G.flags.jairusDone = G.flags.feedDone = G.flags.seaDone = 1; G.addItem('loaf', 3); if (j === 'caesarea') W.load('caesarea', 2, 10, 'right'); else { G.flags.confessDone = 1; W.load('caesarea', 20, 11, 'right'); } }
+    else {
+      G.flags.jairusDone = G.flags.feedDone = G.flags.seaDone = G.flags.gennDone = 1; G.addItem('loaf', 3);
+      if (j === 'caesarea') W.load('caesarea', 2, 19, 'right');
+      else { G.flags.confessDone = G.flags.transfigDone = 1; W.load('spiritfoot', 20, 6, 'down'); }
+    }
   }
   else if (j === 'jordan') { ch2(); W.load('jordan', 5, 13, 'right'); }
   else if (j === 'ford') { ch2(); G.flags.phDone = 1; W.load('jordan', 26, 13, 'right'); }
