@@ -9,3 +9,10 @@ Desktop.ini
 
 # illustrations
 illustrations/
+
+# build output
+dist/
+node_modules/
+editor/target/
+editor/.cache/
+*.lnk

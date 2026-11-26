@@ -11,6 +11,7 @@ const Spr = (() => {
     [[0, 1], [2, 1], [1, 0], [1, 2]].forEach(([dx, dy]) => c.drawImage(t, dx, dy));
     c.drawImage(src, 1, 1); return o;
   }
+  const EXTRA = {};   // extra props drawn by js/extraprops.js: EXTRA[id] = { w, h, fn(g, step) }
   const flip = src => { const o = mkc(src.width, src.height), c = o.getContext('2d'); c.translate(src.width, 0); c.scale(-1, 1); c.drawImage(src, 0, 0); return o; };
   // filled pixel ellipse
   function E(g, cx, cy, rx, ry, col) {
@@ -224,6 +225,7 @@ const Spr = (() => {
   /* ---------- animals & props ---------- */
   function drawAnimal(kind, step) {
     let c, g;
+    if (EXTRA[kind]) { const d = EXTRA[kind]; c = mkc(d.w, d.h); d.fn(c.getContext('2d'), step); return outline(c); }
     switch (kind) {
       case 'sheep': c = mkc(16, 13); g = c.getContext('2d');
         R(g, 3, 11, 2, 2, '#333'); R(g, 10, 11, 2, 2, '#333'); E(g, 7, 6, 6, 4, '#f4f4f0'); E(g, 5, 3, 3, 2, '#eee'); E(g, 10, 4, 3, 2, '#eee');
@@ -514,7 +516,7 @@ const Spr = (() => {
       s = { f, w: 18, h: 26 };
     } else {
       const kinds = ['crossJ', 'crossD', 'crossL', 'crossR', 'crossBare', 'crossCarry', 'pig', 'jar', 'boat', 'burnbush', 'ashbush', 'sheep', 'donkey', 'camel', 'fire', 'manger', 'sign', 'bundle', 'dove', 'bird', 'wolf', 'hay', 'hayBaby', 'ox', 'goat', 'bed', 'table', 'shelf', 'mat', 'bigtree', 'bigolive', 'cypress', 'bigpalm', 'tent', 'bigrock', 'sycamore', 'jars6', 'taxbooth', 'mustard', 'preach', 'barrenfig', 'oilpress', 'rooster', 'tomb', 'well', 'netrack', 'fold', 'watchtower', 'gatearch', 'tower', 'antonia', 'sanctuary', 'altar', 'laver', 'menorahG', 'bgate', 'shofarchest', 'dovecage'];
-      if (!kinds.includes(id)) return sheets[id] = sheet('villager');   // unknown sprite name: draw a villager rather than crash the draw loop
+      if (!kinds.includes(id) && !EXTRA[id]) return sheets[id] = sheet('villager');   // unknown sprite name: draw a villager rather than crash the draw loop
       const a = [drawAnimal(id, 0), drawAnimal(id, 1)], b = a.map(flip);
       s = { f: { down: a, up: a, right: a, left: b }, w: a[0].width, h: a[0].height, anim: true };
     }
@@ -818,5 +820,5 @@ const Spr = (() => {
     }
     return tcache[key] = c;
   }
-  return { sheet, draw, drawScaled, enemy, tile, SOLID, CHARS, outline, drawChar, mkc, ART, R, E, PAL };
+  return { sheet, draw, drawScaled, enemy, tile, SOLID, CHARS, outline, drawChar, mkc, ART, R, E, PAL, C0, ASH, EXTRA };
 })();

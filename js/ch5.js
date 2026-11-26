@@ -42,16 +42,7 @@ ENEMY.whitetomb = {
 };
 
 /* ===================== CHAPTER 5 ===================== */
-MAPS.shore5 = () => fillerMap('shore5', { w: 46, h: 28, theme: 'shore', shape: 'zig', name: ['The Lakeside Road', 'La route du lac'], pool: ['crow', 'zealot', 'legionary'], rim2: ['L'],
-  exits: [{ at: [43, 14], to: 'mount', tx: 15, ty: 36, dir: 'up', cond: () => !!G.flags.sawMount || true }, { at: [12, 8], w: 2, h: 2, to: 'nain', tx: 3, ty: 14, dir: 'right' }],
-  carve: [[30, 4, 3, 2.5]],
-  npcs: [
-    { id: 'lepN', x: 22, y: 20, spr: 'leper', dir: 'up', talk: async () => lepersScene() },
-    { id: 'cent', x: 30, y: 7, spr: 'centurion', dir: 'left', talk: async () => centurionScene() },
-    chat('fish5', 36, 6, 'fisher', 'fisher', [['Fish are biting. Mostly sermons, lately. I mean— the fish. Hearing sermons. From the shore.', 'Les poissons mordent. Surtout aux sermons, ces temps-ci. Enfin... les poissons. Qui écoutent les sermons. Depuis la rive.'], ['Big crowd on the mountain. Bring a lunch. And a hat.', 'Grosse foule sur la montagne. Apportez un déjeuner. Et un chapeau.']]),
-    jar('jar5a', 6, 22, 'bread', 2, 'A clay jar behind a rock. Flatbread, still warm. Somebody was in a hurry.', 'Une jarre derrière un rocher. Des galettes encore chaudes. Quelqu’un était pressé.'),
-    jar('jar5b', 40, 22, 'fish', 1, 'A jar of dried fish, labelled “DO NOT EAT. —Peter”.', 'Une jarre de poisson séché, étiquetée « NE PAS MANGER. —Pierre ».')
-  ] });
+/* the three maps of this chapter (the lakeside road, Nain, the mountain) and the four optional ones live in ch5maps.js */
 async function lepersScene() {
   if (G.flags.lepDone) return say(Q('leper', 'Every morning I wake up and check my skin. Still clean. Still new. Still weird.', 'Chaque matin je vérifie ma peau. Toujours propre. Toujours neuve. Toujours bizarre.'));
   await say(N('A man covered in sores keeps his distance, as the Law demands.', 'Un homme couvert de plaies garde ses distances, comme la Loi l’exige.'), Q('leper', 'Lord, if you are willing, you can make me clean.', 'Seigneur, si tu le veux, tu peux me rendre pur.'), N('Jesus walks right up to him. Everyone gasps. Nobody has touched this man in years.', 'Jésus s’approche de lui. Tout le monde retient son souffle. Personne n’a touché cet homme depuis des années.'), Q('jesus', 'I am willing. Be clean.', 'Je le veux. Sois purifié.'));
@@ -64,16 +55,6 @@ async function centurionScene() {
   G.flags.centDone = 1; G.addItem('myrrh', 1); G.gold += 20; Sound.sfx('level'); G.gainExp(18);
   await say(N('Received: Myrrh x1 and 20 gold.', 'Reçu : Myrrhe x1 et 20 pièces.'));
 }
-MAPS.nain = () => fillerMap('nain', { w: 38, h: 28, theme: 'town', shape: 'blob', name: ['Nain', 'Naïn'], music: 'calm', rooms: [[6, 10, 24, 10]], rim2: ['z'],
-  exits: [{ at: [2, 14], to: 'shore5', tx: 12, ty: 11, dir: 'down' }],
-  npcs: [
-    { id: 'widowN', x: 20, y: 14, spr: 'widow', dir: 'left', talk: async () => say(G.flags.nainDone ? Q('widow', 'My son is alive. He is eating. He will not stop talking. I would not change a word.', 'Mon fils est vivant. Il mange. Il ne s’arrête plus de parler. Je ne changerais pas un mot.') : Q('widow', '(through tears) My only son. My husband was already gone. Now... everything.', '(en larmes) Mon fils unique. Mon mari était déjà parti. Maintenant... tout.')) },
-    { id: 'bier', x: 24, y: 14, spr: 'bundle', turn: false, visible: () => !G.flags.nainDone, talk: async () => say(N('A bier, carried by four men who clearly do not want to be here.', 'Un cercueil, porté par quatre hommes qui n’ont visiblement pas envie d’être là.')) },
-    chat('elder5', 14, 14, 'elder', 'elder', [['Nain is a quiet town. Normally. Today it is a very bad day.', 'Naïn est une ville tranquille. D’habitude. Aujourd’hui est un très mauvais jour.'], ['They say a teacher is coming. People say all sorts of things.', 'On dit qu’un maître arrive. Les gens disent toutes sortes de choses.']], { visible: () => !G.flags.nainDone }),
-    chat('mum5', 12, 16, 'woman', 'villager', [['A resurrection? Here? In Nain? We don’t even have a good bakery.', 'Une résurrection ? Ici ? À Naïn ? On n’a même pas une bonne boulangerie.']], { visible: () => !!G.flags.nainDone }),
-    jar('jar5c', 31, 12, 'wine', 1, 'A wedding jar from last week’s feast. Someone saved the good stuff.', 'Une jarre de noces de la semaine dernière. Quelqu’un a gardé le bon.')
-  ],
-  trig: [{ id: 'nainS', x: 17, y: 12, w: 2, h: 5, repeat: true, if: () => !G.flags.nainDone, run: nainScene }] });
 async function nainScene() {
   await W.walk('player', 16, 14, 60); W.face('widowN', 'left');
   await say(N('Near the town gate, a funeral procession comes out. The dead man was his mother’s only son. She is a widow.', 'Près de la porte de la ville, un cortège funèbre en sort. Le mort était le fils unique de sa mère. Elle est veuve.'), N('When he saw her, his heart went out to her.', 'En la voyant, le Seigneur fut pris de pitié pour elle.'), Q('jesus', 'Don’t cry.', 'Ne pleure pas.'));
@@ -96,17 +77,6 @@ function seatCrowd() {
     W.addActor({ id: 'crowd' + n, x: sx, y: sy, spr: kinds[(n * 5) % kinds.length], dir: 'up', sit: true, talk: async () => say(Q('villager', pick(['Shh! I want to hear every word.', 'I came from Tyre. Worth every step.', 'He said blessed are the meek. I have never felt so seen.', 'Could the people in front sit lower? ...No? Fine.']), pick(['Chut ! Je veux entendre chaque mot.', 'Je viens de Tyr. Ça valait chaque pas.', 'Il a dit : heureux les doux. Je ne me suis jamais senti aussi vu.', 'Ceux de devant pourraient s’asseoir plus bas ? ...Non ? Tant pis.']))) });
   }
 }
-MAPS.mount = () => fillerMap('mount', { w: 32, h: 42, theme: 'hills', shape: 'ravine', name: ['The Mountain', 'La montagne'], music: 'calm', pool: ['crow', 'zealot', 'legionary'], min: 18, max: 34,
-  exits: [{ at: [15, 38], to: 'shore5', tx: 41, ty: 14, dir: 'left' }], rooms: [[8, 1, 16, 8]], tint: 'rgba(255,230,160,.06)',
-  npcs: [
-    ...[[8, 30, 'villager'], [20, 28, 'woman'], [11, 22, 'villagerB'], [21, 20, 'kid'], [10, 14, 'villagerC'], [22, 12, 'woman']].map(([x, y, s], i) => ({ id: 'cr5' + i, x, y, spr: s, wander: true, talk: async () => say(Q('villager', pick(['I walked two days for this. My feet are filing a complaint.', 'They say the teacher speaks like someone who actually means it.', 'I brought lunch. And a stool. Both for him.']), pick(['J’ai marché deux jours pour ça. Mes pieds portent plainte.', 'On dit que le maître parle comme quelqu’un qui le pense vraiment.', 'J’ai apporté un déjeuner. Et un tabouret. Les deux pour lui.']))) })),
-    jar('jar5d', 6, 18, 'loaf', 1, 'A basket left by a family who had to go. There is bread. There is a note: “Share.”', 'Un panier laissé par une famille qui a dû partir. Il y a du pain. Et un mot : « Partagez. »'),
-    { id: 'fire5', x: 18, y: 36, spr: 'fire', turn: false, noShadow: true, talk: async () => { G.full(); Sound.sfx('heal'); await say(N('A shepherd’s fire. You rest. HP fully restored.', 'Un feu de berger. Vous vous reposez. PV entièrement restaurés.')); } },
-    /* the camp at the top of the mountain: a fire, and mats in a circle where the disciples sit */
-    { id: 'campfire', x: 16, y: 2, spr: 'fire', turn: false, noShadow: true, talk: async () => { G.full(); Sound.sfx('heal'); await say(N('The camp fire of those who came up the mountain before dawn. You warm yourselves. HP fully restored.', 'Le feu de camp de ceux qui sont montés avant l’aube. Vous vous réchauffez. PV entièrement restaurés.')); } },
-    ...CAMP_SEATS.map(([x, y], i) => ({ id: 'campmat' + i, x, y: y - .03, spr: 'mat', turn: false, noShadow: true, solid: false }))
-  ],
-  trig: [{ id: 'sermon', x: 12, y: 3, w: 8, h: 4, repeat: true, if: () => !G.flags.sermonDone, run: sermonScene }] });
 async function sermonScene() {
   await W.walk('player', 16, 5, 60);
   await say(N('At the top of the mountain, Jesus spent the night in prayer. In the morning he called his disciples and chose twelve of them. (Luke 6:12-13)', 'Au sommet de la montagne, Jésus passa la nuit en prière. Au matin, il appela ses disciples et en choisit douze. (Luc 6:12-13)'));

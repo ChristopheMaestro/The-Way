@@ -1,0 +1,18 @@
+{
+  "name": "the-way",
+  "productName": "The Way",
+  "version": "1.2.0",
+  "description": "The Way / La Voie - a 2D pixel-art RPG built from the four Gospels",
+  "author": "Christophe Maestro",
+  "license": "GPL-3.0",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . \"The Way\" --platform=win32 --arch=x64 --out=dist --overwrite --prune=true --ignore=\"^/(dist|backup-.*|debug|editor|The Way - Map Editor\\.lnk|illustrations|screenshots|\\.claude|\\.git|\\.gitignore|\\.gitattributes)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0",
+    "rcedit": "^5.0.2"
+  }
+}

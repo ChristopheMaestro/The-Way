@@ -43,9 +43,20 @@
     '<div class="btn a" data-k="ok">Z</div><div class="btn b" data-k="cancel">X</div>' +
     '<div class="btn m" data-k="menu">☰</div>';
   document.body.appendChild(root);
-  window.TouchUI = { get on() { return root.style.display !== 'none'; }, toggle() { root.style.display = this.on ? 'none' : ''; try { localStorage.setItem('theway_touch', this.on ? '1' : '0'); } catch (e) {} } };
+  // `on` is the player's choice for gameplay. The pad is always shown on the title screen and in the options
+  // window, so a phone can still navigate the menus (and switch the option back on) whatever the choice is.
+  let enabled = want;
   let saved = null; try { saved = localStorage.getItem('theway_touch'); } catch (e) {}
-  if (saved === '1' || (saved !== '0' && want)) root.style.display = ''; else root.style.display = 'none';
+  if (saved === '1') enabled = true; else if (saved === '0') enabled = false;
+  window.TouchUI = { get on() { return enabled; }, toggle() { enabled = !enabled; try { localStorage.setItem('theway_touch', enabled ? '1' : '0'); } catch (e) {} } };
+  const sync = () => {
+    const top = window.Game && Game.stack[Game.stack.length - 1];
+    const menu = !!top && (top instanceof Title || top instanceof Options);
+    const show = enabled || (menu && want);
+    const d = show ? '' : 'none'; if (root.style.display !== d) root.style.display = d;
+    requestAnimationFrame(sync);
+  };
+  root.style.display = 'none'; sync();
 
   const press = (k, on) => {
     if (on) { if (!Input.down[k]) Input.hit[k] = true; Input.down[k] = true; } else Input.down[k] = false;

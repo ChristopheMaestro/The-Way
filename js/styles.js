@@ -33,9 +33,6 @@ const STYLES = {
   hermon: { pal: 'holy', fx: ['rays', 'mist'] },
   spiritfoot: { pal: 'galilee', fx: 'dust' },
   // chapter 5
-  shore5: { pal: 'galilee', fx: 'sparkle', deco: { 'Q': 5 } },
-  nain: { pal: 'warm', fx: 'dust', deco: { 'A': 3, 'H': 2 }, swap: { 'm': 'l' } },
-  mount: { pal: 'holy', fx: 'rays', deco: { 'K': 3, 'F': 3, 'a': 2 } },
   // chapter 6
   boatshore: { pal: 'galilee', fx: 'sparkle', deco: { 'Q': 7 }, near: { 'Q': '~' } },
   hills6: { pal: 'spring', fx: 'petals', deco: { 'a': 5, 'F': 4 } },
@@ -143,8 +140,8 @@ const RELAX = new Set(['sycamore', 'jars6', 'taxbooth', 'mustard', 'preach', 'ba
 const BIGS = {
   /* the story landmarks are listed last on purpose: they never move the older ones */
   road: [['bigtree', 1], ['fold', 1]], bethlehem: [['cypress', 2]], nazareth: [['bigolive', 1], ['well', 1]],
-  jordan: [['bigtree', 1]], wild: [['bigrock', 3]], wild10: [['bigrock', 2]], wild30: [['bigrock', 1]],shore5: [['bigtree', 1], ['netrack', 1]], nain: [['cypress', 3]],
-  mount: [['bigtree', 2], ['preach', 1]], boatshore: [['bigtree', 1], ['netrack', 1]], hills6: [['bigtree', 1], ['tent', 1], ['mustard', 1], ['fold', 1]], jericho6: [['bigrock', 3]], soils: [['bigtree', 1]],
+  jordan: [['bigtree', 1]], wild: [['bigrock', 3]], wild10: [['bigrock', 2]], wild30: [['bigrock', 1]],
+  boatshore: [['bigtree', 1], ['netrack', 1]], hills6: [['bigtree', 1], ['tent', 1], ['mustard', 1], ['fold', 1]], jericho6: [['bigrock', 3]], soils: [['bigtree', 1]],
   samaria: [['tent', 1], ['bigrock', 2], ['well', 1]], jericho: [['bigpalm', 4], ['bigtree', 1], ['sycamore', 1]], bethany_road: [['cypress', 3]], bethany: [['cypress', 3], ['well', 1]],
   garden8: [['bigolive', 2]], tomb8: [['bigrock', 2]], olivet: [['bigolive', 2], ['barrenfig', 1], ['watchtower', 1]],
   kidron: [['bigolive', 2]], gethsemane: [['bigolive', 3], ['oilpress', 1]], courtyard: [['rooster', 1]], golgotha: [['bigrock', 2]], garden12: [['bigolive', 1], ['cypress', 2], ['tomb', 1]],

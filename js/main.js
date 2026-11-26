@@ -52,6 +52,22 @@ async function debugJump(j) {
   fadeIn(0);
 }
 
+/* "Run" in the map editor: ?editmap=<map>&x=&y=&dir=&ch=  starts the game standing on that tile of that map, with a party that fits the chapter.
+   Nothing is written to the player's save slots during such a run. */
+async function editRun() {
+  const id = Q_.get('editmap'), ch = Math.max(1, Math.min(12, +Q_.get('ch') || 1)), LV = [1, 3, 5, 7, 9, 10, 11, 12, 12, 13, 14, 15];
+  setLang(Q_.get('lang') || lang); Save.write = () => true;
+  G.reset(); G.baseLv = +Q_.get('lv') || LV[ch - 1]; allGear();
+  if (ch === 1) { G.chapter = 1; G.join('joseph'); G.join('mary'); G.flags.thiefDone = 1; }
+  else if (ch === 2) { G.chapter = 2; G.roster = []; G.party = []; G.join('jesus'); }
+  else { chapterParty(); if (ch >= 7) G.join('thomas'); G.chapter = ch; }
+  W.followers = G.party.length > 1;
+  // the end of chapter 2 (wild40) only runs after the edge scene: start the map as if it had happened (alone, the friends waiting behind)
+  if (id === 'wild40' && ch === 2) { G.flags.edgeDone = 1; W.followers = false; W.noSwap = true; }
+  if (!MAPS[id]) { console.error('editmap: unknown map ' + id); return; }
+  W.load(id, +Q_.get('x') || 2, +Q_.get('y') || 2, Q_.get('dir') || 'down'); fadeIn(0);
+}
+
 async function jumpTo(name) {
   try {
     Game.stack.length = 1; Game.fadeA = 0; Game.fadeTween = null; Game.ref = null; W.locked = false; W.noSwap = false; W.followers = true; Sound.stop();
@@ -61,13 +77,14 @@ async function jumpTo(name) {
 }
 
 async function boot() {
-  applyReshape(); addGearNpcs();
+  applyReshape(); addGearNpcs(); installMapEdits();
   Input.init(); W = new World(); Game.stack.push(W);
   try { await Promise.race([document.fonts.load('8px "Press Start 2P"'), sleep(1500)]); } catch (e) {}
   document.documentElement.lang = lang;
   requestAnimationFrame(t => Game.loop(t));
   // test hooks: ?press=ok:500,right:900
   (Q_.get('press') || '').split(',').filter(Boolean).forEach(s => { const [k, t] = s.split(':'); setTimeout(() => { Input.hit[k] = true; Input.down[k] = true; setTimeout(() => { Input.down[k] = false; }, 120); }, +t); });
+  if (Q_.get('editmap')) { await editRun(); return; }
   if (Q_.get('jump')) { setLang(Q_.get('lang') || lang); await debugJump(Q_.get('jump')); return; }
   let seen = false; try { seen = !!localStorage.getItem('theway_intro'); } catch (e) {}
   if (!seen && Q_.get('nointro') !== '1') await Game.push(new Intro());

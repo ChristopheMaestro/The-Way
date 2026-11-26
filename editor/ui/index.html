@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Way - Map Editor</title>
+<link rel="icon" type="image/png" href="../icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#16181d;--panel:#1a1d24;--bar:#1f222a;--line:#2f333d;--ink:#e6e2d4;--dim:#7d9081;--dim2:#7d8190;--gold:#f2d479;--btn:#2b2f3a;--btnh:#363b49;--sel:#3a4260;--acc:#5a9fff;--bad:#ff6b6b;--ok:#7bd88f}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px "Segoe UI",Arial,sans-serif;overflow:hidden}
+  #game{display:none}
+  #app{display:grid;grid-template-columns:250px 1fr 310px;grid-template-rows:44px 1fr 26px;height:100%}
+  #top{grid-column:1/4;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--bar);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+  #top b{color:var(--gold);font-size:14px;margin-right:4px;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+  #top .sp{flex:1}
+  #top .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+  button,label.tg,select,input,textarea{font:inherit;color:var(--ink)}
+  button,label.tg{background:var(--btn);border:1px solid #3d424f;border-radius:4px;padding:4px 9px;cursor:pointer;user-select:none}
+  button:hover,label.tg:hover{background:var(--btnh)}
+  button:disabled{opacity:.4;cursor:default}
+  button.on{background:var(--sel);border-color:var(--acc);color:#fff}
+  button.tool{min-width:30px;padding:4px 7px}
+  button.primary{background:#2d5a3a;border-color:#3f8a56}
+  button.primary:hover{background:#37704a}
+  button.run{background:#5a3a2d;border-color:#8a563f}
+  button.run:hover{background:#704a37}
+  button.danger{background:#5a2d33;border-color:#8a3f48}
+  label.tg input{margin:0 5px 0 0;vertical-align:-2px}
+  select,input[type=text],input[type=number],textarea{background:#12141a;border:1px solid #3d424f;border-radius:3px;padding:3px 5px;min-width:0}
+  textarea{resize:vertical;width:100%}
+  #sideWrap{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  #tools{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px;border-bottom:1px solid var(--line)}
+  #tools button{text-align:left;padding:5px 8px}
+  #tools select{grid-column:1/3}
+  #side{flex:1;min-height:0;overflow:auto;padding:8px 0}
+  .ch{padding:6px 12px;cursor:pointer;display:flex;gap:8px;align-items:baseline}
+  .ch:hover{background:#242833}.ch.on{background:#2f3547;color:#fff}
+  .ch .n{color:var(--gold);min-width:20px;font-weight:600}.ch .c{margin-left:auto;color:var(--dim2);font-size:11px}
+  .maps{margin:2px 0 8px 16px;border-left:2px solid #2f3547}
+  .mp{padding:4px 10px;cursor:pointer;line-height:1.25;position:relative}
+  .mp:hover{background:#242833}.mp.on{background:var(--sel);color:#fff}
+  .mp small{display:block;color:var(--dim2);font-size:11px}
+  .mp .mk{position:absolute;right:8px;top:6px;font-size:11px}
+  .mk.dirty{color:#ffb454}.mk.saved{color:var(--ok)}
+  #stage{position:relative;overflow:hidden;background:#0d0e11;touch-action:none;cursor:default}
+  #stage.pan{cursor:grab}#stage.panning{cursor:grabbing}#stage.cross{cursor:crosshair}
+  #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+  #world canvas{display:block;image-rendering:pixelated;position:absolute;left:0;top:0}
+  #co{position:absolute;left:0;top:0;pointer-events:none;z-index:6}
+  #chap{position:absolute;left:0;top:0;right:0;bottom:0;background:#0d0e11;z-index:5;cursor:grab;touch-action:none}
+  #chapWorld{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+  #chapWorld canvas{position:absolute;display:block;image-rendering:pixelated}
+  #right{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  #tabs{display:flex;border-bottom:1px solid var(--line)}
+  #tabs button{flex:1;border-radius:0;border:0;border-bottom:2px solid transparent;background:transparent;padding:8px}
+  #tabs button.on{border-bottom-color:var(--acc);background:#232733}
+  #pal,#insp{flex:1;overflow:auto;padding:8px;min-height:0}
+  .hide{display:none!important}
+  .sec{margin:0 0 10px}.sec>h4{margin:0 0 5px;color:var(--gold);font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+  .sw{position:relative;height:38px;border:2px solid transparent;border-radius:4px;background:#0d0e11;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .sw:hover{border-color:#5b6275}.sw.on{border-color:var(--acc)}
+  .sw canvas{image-rendering:pixelated;max-width:100%;max-height:100%}
+  .sw i{position:absolute;left:2px;bottom:0;font:700 10px monospace;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000;font-style:normal}
+  .sw.solid::after{content:"";position:absolute;right:2px;top:2px;width:6px;height:6px;background:#ff6b6b;border-radius:50%;opacity:.85}
+  .big .sw{height:56px}
+  .row{display:flex;gap:6px;align-items:center;margin:4px 0}.row>label{min-width:54px;color:var(--dim2)}.row input[type=number]{width:62px}.row select,.row input[type=text]{flex:1}
+  .card{background:#151820;border:1px solid var(--line);border-radius:5px;padding:8px;margin:0 0 8px}
+  .card h5{margin:0 0 6px;font-size:12px;color:#cfd3e2;display:flex;align-items:center;gap:6px}
+  .line{border:1px solid var(--line);border-radius:4px;padding:5px;margin:0 0 5px;background:#12141a}
+  .line .lh{display:flex;gap:6px;align-items:center;margin-bottom:4px}.line .lh select{flex:1}
+  .note{color:var(--dim2);font-size:11px;line-height:1.35;margin:4px 0}
+  .warn{color:#ffb454}
+  .pill{display:inline-block;padding:1px 6px;border-radius:9px;background:#2b2f3a;font-size:11px;color:#cfd3e2}
+  #bot{grid-column:1/4;display:flex;align-items:center;padding:0 12px;background:var(--bar);border-top:1px solid var(--line);color:#a9a597;font-size:12px;gap:18px;white-space:nowrap;overflow:hidden}
+  #bot b{color:var(--ink);font-weight:600}#status{margin-left:auto}#status.err{color:var(--bad)}#status.ok{color:var(--ok)}
+  #err{position:absolute;right:320px;bottom:34px;max-width:50%;background:#5a1d24;color:#ffd9de;padding:8px 10px;border-radius:4px;display:none;font:12px monospace;z-index:9;white-space:pre-wrap}
+  #toast{position:fixed;left:50%;top:54px;transform:translateX(-50%);background:#243a2c;border:1px solid #3f8a56;color:#d8ffe2;padding:7px 14px;border-radius:5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+  #toast.show{opacity:1}#toast.bad{background:#46232a;border-color:#8a3f48;color:#ffd9de}
+  kbd{background:#2b2f3a;border:1px solid #3d424f;border-bottom-width:2px;border-radius:3px;padding:0 4px;font:11px monospace}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="app">
+  <div id="top">
+    <img src="../icon.png" width="24" height="24" alt="" style="image-rendering:pixelated">
+    <b id="title">Map Editor</b>
+    <button id="undo" title="Undo (Ctrl+Z)">&#8630;</button><button id="redo" title="Redo (Ctrl+Y)">&#8631;</button>
+    <span class="sep"></span>
+    <label class="tg"><input type="checkbox" id="oNpc" checked>People</label>
+    <label class="tg"><input type="checkbox" id="oGrid">Grid</label>
+    <label class="tg"><input type="checkbox" id="oZones" checked>Zones</label>
+    <label class="tg" title="Where teleports from other maps (and this one) land on this map"><input type="checkbox" id="oLand" checked>Landings</label>
+    <label class="tg" title="Draw the map exactly as the game does (read only)"><input type="checkbox" id="oPrev">Game view</label>
+    <span class="sp"></span>
+    <button id="zm" title="Zoom out (-)">&minus;</button><button id="zv" style="min-width:56px">100%</button><button id="zp" title="Zoom in (+)">+</button>
+    <button id="zf" title="Fit to window (0)">Fit</button>
+    <button id="chapBtn" title="Whole chapter: its maps side by side, placed by where their teleports meet; interiors around their map with an arrow (C)">&#9638; Chapter</button>
+    <span class="sep"></span>
+    <button id="lg" title="Language used by the game view and the test run">EN</button>
+    <button id="save" class="primary" title="Save every changed map (Ctrl+S)">&#128190; Save</button>
+    <button id="run" class="run" title="Save, then launch the game on this map, at the &#9873; start tile (right-click the map to move it)">&#9654; Run</button>
+  </div>
+  <div id="sideWrap">
+    <div id="tools">
+      <button class="tool" data-tool="select" title="Select / move (V)">&#9995; Select</button>
+      <button class="tool" data-tool="brush" title="Paint tiles (B)">&#9998; Brush</button>
+      <button class="tool" data-tool="rect" title="Fill a rectangle (R)">&#9645; Rect</button>
+      <button class="tool" data-tool="fill" title="Flood fill (F)">&#9641; Fill</button>
+      <button class="tool" data-tool="pick" title="Pick a tile (I, or Alt+click)">&#10033; Pick</button>
+      <button class="tool" data-tool="house" title="Stamp a house (H)">&#8962; House</button>
+      <button class="tool" data-tool="npc" title="Place the selected sprite (N)">&#9786; Person</button>
+      <button class="tool" data-tool="size" title="Resize the map by its edges; in the chapter view, drag the map to move it (S)">&#8689; Resize</button>
+      <button class="tool" data-tool="zone"title="Draw a zone: teleport, dialogue or fight (Z)">&#9635; Zone</button>
+      <select id="brushSize" title="Brush size"><option value="1">1&times;1</option><option value="2">2&times;2</option><option value="3">3&times;3</option><option value="5">5&times;5</option></select>
+    </div>
+    <div id="side"></div>
+  </div>
+  <div id="stage"><div id="world"><canvas id="cm"></canvas><canvas id="cp" class="hide"></canvas></div><div id="chap" class="hide"><div id="chapWorld"></div></div><canvas id="co"></canvas></div>
+  <div id="right">
+    <div id="tabs"><button data-tab="pal" class="on">Sprites</button><button data-tab="insp">Inspector</button></div>
+    <div id="pal"></div>
+    <div id="insp" class="hide"></div>
+  </div>
+  <div id="bot"><span id="info"></span><span id="pos"></span><span id="status"></span></div>
+</div>
+<div id="err"></div><div id="toast"></div>
+<script src="../../js/core.js"></script>
+<script src="../../js/sprites.js"></script>
+<script src="../../js/extraprops.js"></script>
+<script src="../../js/battle.js"></script>
+<script src="../../js/patterns.js"></script>
+<script src="../../js/patterns2.js"></script>
+<script src="../../js/minigames.js"></script>
+<script src="../../js/world.js"></script>
+<script src="../../js/cinema.js"></script>
+<script src="../../js/mapkit.js"></script>
+<script src="../../js/kit.js"></script>
+<script>
+/* which chapter file defines which map: note MAPS' keys after each chapter script has run */
+window.__MC = {}; window.__seen = new Set(Object.keys(MAPS));
+function __ch(n) { for (const k of Object.keys(MAPS)) if (!__seen.has(k)) { __seen.add(k); __MC[k] = n; } }
+</script>
+<script src="../../js/ch1.js"></script><script>__ch(1)</script>
+<script src="../../js/ch2.js"></script><script>__ch(2)</script>
+<script src="../../js/ch3.js"></script><script>__ch(3)</script>
+<script src="../../js/ch4.js"></script><script>__ch(4)</script>
+<script src="../../js/ch5.js"></script><script>__ch(5)</script>
+<script src="../../js/ch6.js"></script><script>__ch(6)</script>
+<script src="../../js/ch7.js"></script><script>__ch(7)</script>
+<script src="../../js/ch8.js"></script><script>__ch(8)</script>
+<script src="../../js/ch9.js"></script><script src="../../js/jerusalem.js"></script><script>__ch(9)</script>
+<script src="../../js/ch10.js"></script><script>__ch(10)</script>
+<script src="../../js/ch11.js"></script><script>__ch(11)</script>
+<script src="../../js/ch12.js"></script><script>__ch(12)</script>
+<script src="../../js/vistas.js"></script>
+<script src="../../js/ch5maps.js"></script><script>__ch(5)</script>
+<script src="../../js/ch5extra.js"></script><script>__ch(5)</script>
+<script src="../../js/equip.js"></script>
+<script src="../../js/styles.js"></script>
+<script src="../../js/mapedit.js"></script>
+<script src="../../js/mapedits.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

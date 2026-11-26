@@ -9,7 +9,7 @@
 
   Sound.music = () => { }; Sound.sfx = () => { }; Sound.stop = () => { };
   removeEventListener('resize', fitScreen);
-  applyReshape(); if (typeof addGearNpcs === 'function') addGearNpcs();
+  applyReshape(); if (typeof addGearNpcs === 'function') addGearNpcs(); if (typeof installMapEdits === 'function') installMapEdits();
   G.reset(); W = new World(); W.followers = false;
 
   /* ---- the list of maps, grouped by the chapter file that defines them ---- */

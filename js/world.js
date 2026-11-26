@@ -200,7 +200,9 @@ class World {
     const m = this.map, cx = Math.round(this.cam.x) + (this.shake > 0 ? Math.round(Math.sin(Game.time * 70) * 3) : 0), cy = Math.round(this.cam.y) + (this.shake > 0 ? Math.round(Math.cos(Game.time * 53) * 2) : 0), fr = Math.floor(Game.time * 2) % 2;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, SW, SH);
     const x0 = Math.max(0, Math.floor(cx / 16)), y0 = Math.max(0, Math.floor(cy / 16)), x1 = Math.min(m.w, Math.ceil((cx + SW) / 16)), y1 = Math.min(m.h, Math.ceil((cy + SH) / 16));
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = m.g[y][x]; if (PROPS.includes(ch)) { ctx.drawImage(Spr.tile(groundUnder(m, x, y, ch), 0, m.pal), x * 16 - cx, y * 16 - cy); ctx.drawImage(Spr.tile(ch, 0, m.pal, true), x * 16 - cx, y * 16 - cy); } else ctx.drawImage(Spr.tile(ch, '~+k1'.includes(ch) ? fr : 0, m.pal), x * 16 - cx, y * 16 - cy); }
+    /* a map with a backdrop (m.bg, a canvas): its sky tiles are transparent and the picture shows through, scrolling half as fast as the ground */
+    if (m.bg) ctx.drawImage(m.bg, Math.round(-cx * .5), Math.round(-cy * .5));
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = m.g[y][x]; if (m.bg && (ch === '`' || ch === '´')) continue; if (PROPS.includes(ch)) { ctx.drawImage(Spr.tile(groundUnder(m, x, y, ch), 0, m.pal), x * 16 - cx, y * 16 - cy); ctx.drawImage(Spr.tile(ch, 0, m.pal, true), x * 16 - cx, y * 16 - cy); } else ctx.drawImage(Spr.tile(ch, '~+k1'.includes(ch) ? fr : 0, m.pal), x * 16 - cx, y * 16 - cy); }
     if (m.drawBack) m.drawBack(this, cx, cy);
     const items = [];
     if (m.sorted) items.push({ y: m.sorted.y, f: () => m.sorted.f(this, cx, cy) });
@@ -268,7 +270,7 @@ class Options {
   rows() {
     const r = [{ id: 'lang', t: L('Language: ' + (lang === 'fr' ? 'Français' : 'English'), 'Langue : ' + (lang === 'fr' ? 'Français' : 'English')) }, { id: 'snd', t: L('Sound: ' + (Sound.muted ? 'OFF' : 'ON'), 'Son : ' + (Sound.muted ? 'NON' : 'OUI')) }, { id: 'dbg', t: L('Debug mode: ' + (Debug.on ? 'ON' : 'OFF'), 'Mode debug : ' + (Debug.on ? 'OUI' : 'NON')) }];
     if (Debug.on) r.push({ id: 'nofight', t: L('No fights (debug): ' + (Debug.noFights ? 'ON' : 'OFF'), 'Sans combats (debug) : ' + (Debug.noFights ? 'OUI' : 'NON')) });
-    if (Debug.on && window.TouchUI) r.push({ id: 'touch', t: L('Touch controls (debug): ' + (TouchUI.on ? 'ON' : 'OFF'), 'Commandes tactiles (debug) : ' + (TouchUI.on ? 'OUI' : 'NON')) });
+    if (window.TouchUI) r.push({ id: 'touch', t: L('Touch controls: ' + (TouchUI.on ? 'ON' : 'OFF'), 'Commandes tactiles : ' + (TouchUI.on ? 'OUI' : 'NON')) });
     if (this.intro) r.push({ id: 'intro', t: L('Replay the intro', 'Revoir l’introduction') });
     r.push({ id: 'back', t: L('Back', 'Retour') }); return r;
   }
@@ -378,7 +380,7 @@ class Pause {
 class Title {
   constructor() { this.opaque = true; this.full = true; this.t = +(Q_.get('tt') || 0); this.step = 'menu'; this.j = Save.any() ? 1 : 0; this.s = Save.slot - 1; this.conf = null; this.mode = 'new'; this.ci = 0; this.pi = 0; this.msg = 0; }
   onEnter() { Sound.music('night'); this.j = Math.min(this.j, this.items().length - 1); }
-  items() { const a = [{ id: 'new', t: L('NEW GAME', 'NOUVELLE PARTIE') }]; if (Save.any()) a.push({ id: 'load', t: L('CONTINUE', 'CONTINUER') }); if (Debug.on) a.push({ id: 'jump', t: L('CHAPTER SELECT', 'CHOIX DU CHAPITRE') }); a.push({ id: 'opt', t: L('OPTIONS', 'OPTIONS') }); a.push({ id: 'cred', t: L('CREDITS', 'CRÉDITS') }); return a; }
+  items() { const a = [{ id: 'new', t: L('NEW GAME', 'NOUVELLE PARTIE') }]; if (Save.any()) a.push({ id: 'load', t: L('CONTINUE', 'CONTINUER') }); if (Debug.on) a.push({ id: 'jump', t: L('CHAPTER SELECT', 'CHOIX DU CHAPITRE') }); a.push({ id: 'opt', t: L('OPTIONS', 'OPTIONS') }); a.push({ id: 'cred', t: L('CREDITS', 'CRÉDITS') }); if (/Electron/.test(navigator.userAgent)) a.push({ id: 'exit', t: L('EXIT', 'QUITTER') }); return a; }
   update(dt) {
     this.t += dt; this.msg = Math.max(0, this.msg - dt);
     if (this.step === 'menu') {
@@ -390,6 +392,7 @@ class Title {
         if (id === 'new' || id === 'load') { this.mode = id; this.step = 'slots'; this.conf = null; }
         else if (id === 'jump') { this.step = 'jump'; }
         else if (id === 'cred') { this.step = 'credits'; }
+        else if (id === 'exit') { window.close(); }
         else if (id === 'opt') { Game.push(new Options({ intro: true })); }
       }
     } else if (this.step === 'slots') {
@@ -461,7 +464,7 @@ class Title {
   draw() {
     const cx = SW / 2; this.background();
     if (this.step === 'menu') {
-      this.logo(); const it = this.items(), top = 144, a = Math.min(1, Math.max(0, this.t - .8)), gap = it.length > 4 ? 18 : 22;
+      this.logo(); const it = this.items(), top = 144, a = Math.min(1, Math.max(0, this.t - .8)), gap = it.length > 5 ? 16 : it.length > 4 ? 18 : 22;
       ctx.globalAlpha = a; it.forEach((o, i) => { const y = top + i * gap, sel = i === this.j, s = tr(o.t); ctx.font = `12px ${FONT}`; const w = ctx.measureText(s).width;
         if (sel) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(cx - w / 2 - 28, y - 4, w + 56, 20); ctx.fillStyle = '#ffd25a'; ctx.fillRect(cx - w / 2 - 20, y + 14, w + 40, 1); heart(cx - w / 2 - 20 + Math.sin(this.t * 6) * 1.5, y + 1, '#f33', 1.4); }
         txt(s, cx, y, { size: 12, align: 'center', col: sel ? '#ffe97a' : '#d8dcf0', shadow: true }); }); ctx.globalAlpha = 1;
@@ -480,11 +483,11 @@ class Title {
     } else if (this.step === 'credits') {
       ctx.fillStyle = 'rgba(0,0,10,.7)'; ctx.fillRect(0, 0, SW, SH);
       const fr = lang === 'fr', ln = fr ? [
-        ['CRÉDITS', 0], ['', 0], ['Créé par', 1], ['Christophe Maestro', 2], ['2026', 1], ['', 0],
+        ['CRÉDITS', 0], ['The Way - v 1.2', 1], ['Créé par', 1], ['Christophe Maestro', 2], ['2026', 1], ['', 0],
         ['Licence GNU GPL v3', 1], ['', 0], ['D’après les quatre Évangiles', 1], ['Inspiré d’Undertale et de Deltarune', 1], ['', 0],
         ['Cadeau d’anniversaire', 1], ['pour Guy la Guiche', 2], ['', 0], ['Musique : Toby Fox', 1]
       ] : [
-        ['CREDITS', 0], ['', 0], ['Made by', 1], ['Christophe Maestro', 2], ['2026', 1], ['', 0],
+        ['CREDITS', 0], ['The Way - v 1.2', 1], ['Made by', 1], ['Christophe Maestro', 2], ['2026', 1], ['', 0],
         ['Licence GNU GPL v3', 1], ['', 0], ['Based on the four Gospels', 1], ['Inspired by Undertale and Deltarune', 1], ['', 0],
         ['A birthday gift', 1], ['for Guy la Guiche', 2], ['', 0], ['Music: Toby Fox', 1]
       ];

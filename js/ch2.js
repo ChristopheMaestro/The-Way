@@ -239,6 +239,66 @@ MAPS.wild20 = () => fillerMap('wild20', { w: 40, h: 16, theme: 'dunes', shape: '
 MAPS.wild30 = () => Object.assign(fillerMap('wild30', { w: 36, h: 14, theme: 'wadi', shape: 'blob', name: ['Day 30 — The Withered Hollow', 'Jour 30 — Le creux desséché'], music: 'desert',
   exits: [{ at: [1, 6], to: 'wild20', tx: 35, ty: 7, dir: 'left' }, { at: [32, 6], to: 'wild40', tx: 3, ty: 16, dir: 'right' }],
   trig: [dayTrig(30, 5, 12)] }), { look: { theme: 'desert', edge: ['^', 'O', '^', 'x'], deep: ['^'] } });
+/* the backdrop of the Pinnacle (Matthew 4:8: "all the kingdoms of the world and their glory"): a 640×352 picture drawn once, by code,
+   after the illustration "Satan-WonderOfTheWorld1" (illustrations/ch02): sun rays breaking through dark clouds over a golden city
+   on a river, seen from a cliff. The map's sky tiles are transparent, so it shows around the ground. */
+let _vista = null;
+function vistaBg() {
+  if (_vista) return _vista;
+  const W = 640, H = 352, HZ = 178, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  let s = 4040; const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const stops = [[0, [22, 24, 38]], [.22, [62, 56, 66]], [.45, [140, 104, 80]], [.68, [226, 164, 84]], [.86, [255, 206, 118]], [1, [255, 236, 168]]];
+  const sky = u => { for (let i = 1; i < stops.length; i++) if (u <= stops[i][0]) { const [u0, a] = stops[i - 1], [u1, b] = stops[i], k = (u - u0) / (u1 - u0); return a.map((v, j) => v + (b[j] - v) * k); } return stops[stops.length - 1][1]; };
+  const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], STEP = 14, SUN = [168, 150, 20];
+  const img = g.createImageData(W, H), d = img.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // sky + sun, posterized with an ordered dither: the look of old pixel art
+    const c = sky(Math.min(1, y / HZ)).slice(), dist = Math.hypot(x - SUN[0], (y - SUN[1]) * 1.2);
+    const glow = Math.exp(-Math.pow(dist / 150, 1.3)), core = dist < SUN[2] ? 1 : dist < SUN[2] + 5 ? .5 : 0;
+    c[0] += 90 * glow; c[1] += 66 * glow; c[2] += 24 * glow;
+    if (core) { c[0] += (255 - c[0]) * core; c[1] += (244 - c[1]) * core; c[2] += (206 - c[2]) * core; }
+    const b = (BAY[(y & 3) * 4 + (x & 3)] / 16 - .5) * STEP, i = (y * W + x) * 4;
+    for (let j = 0; j < 3; j++) d[i + j] = Math.max(0, Math.min(255, Math.round((c[j] + b) / STEP) * STEP));
+    d[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  for (let i = 0; i < 26; i++) {   // rays of light fanning out of the sun
+    const a0 = rnd() * 6.28, wd = .03 + rnd() * .06, len = 520; g.fillStyle = `rgba(255,226,150,${.05 + .07 * rnd()})`;
+    g.beginPath(); g.moveTo(SUN[0], SUN[1]); g.lineTo(SUN[0] + Math.cos(a0 - wd) * len, SUN[1] + Math.sin(a0 - wd) * len); g.lineTo(SUN[0] + Math.cos(a0 + wd) * len, SUN[1] + Math.sin(a0 + wd) * len); g.closePath(); g.fill();
+  }
+  for (let i = 0; i < 15; i++) {   // heavy clouds, dark on top and gold underneath where the sun reaches them
+    const cx = rnd() * W, cy = 6 + rnd() * 120, hw = 60 + rnd() * 130, n = 4 + Math.floor(rnd() * 4), lit = Math.max(0, 1 - Math.hypot(cx - SUN[0], cy - SUN[1]) / 330);
+    for (let k = -n; k <= n; k++) { const f = Math.sqrt(1 - (k / (n + 1)) ** 2), w2 = hw * f;
+      g.fillStyle = k > 0 ? `rgba(${Math.round(150 + 105 * lit)},${Math.round(110 + 96 * lit)},${Math.round(70 + 50 * lit)},.8)` : `rgba(${Math.round(40 + 60 * lit)},${Math.round(36 + 46 * lit)},${Math.round(46 + 20 * lit)},.82)`;
+      g.fillRect(Math.round(cx - w2), Math.round(cy + k * 3), Math.round(2 * w2), 3); }
+  }
+  const ridge = (x, base, amp, ph, jag) => base + amp * (Math.sin(x * .011 + ph) * .55 + Math.sin(x * .027 + ph * 2.3) * .3 + Math.sin(x * .071 + ph * 4.1) * .15) + jag * (Math.sin(x * .31 + ph) * .5 + Math.sin(x * .13 + ph * 3) * .5);
+  const range = (base, amp, ph, jag, col, bottom) => { g.fillStyle = col; for (let x = 0; x < W; x++) { const y = Math.round(ridge(x, base, amp, ph, jag)); g.fillRect(x, y, 1, bottom - y); } };
+  range(HZ - 4, 10, 1.1, 1, '#c8a070', HZ + 20);                       // a pale range on the far edge of the world
+  for (let y = HZ; y < H; y++) { const k = (y - HZ) / (H - HZ), band = Math.floor(k * 8) / 8; g.fillStyle = `rgb(${Math.round(240 - 70 * band)},${Math.round(186 - 74 * band)},${Math.round(112 - 30 * band)})`; g.fillRect(0, y, W, 1); }   // the plain, in stepped golden haze
+  /* the river: from the horizon, widening towards us, with a few sails */
+  const rx = y => 300 + 70 * Math.sin((y - HZ) * .03) + (y - HZ) * .25;
+  for (let y = HZ + 2; y < H; y++) { const k = y - HZ; g.fillStyle = 'rgba(255,240,190,.88)'; g.fillRect(Math.round(rx(y) - k * .05), y, Math.round(2 + k * .22), 1); }
+  g.fillStyle = '#fff4d0'; for (let i = 0; i < 9; i++) { const y = HZ + 20 + Math.floor(rnd() * 120); g.fillRect(Math.round(rx(y) + rnd() * 10), y - 3, 1, 3); g.fillRect(Math.round(rx(y) + rnd() * 10) + 1, y - 2, 1, 2); }
+  /* the kingdoms: rows of golden towers, domes and spires. Far rows are pale and small, near rows darker and tall */
+  const tower = (x, base, bw, bh, col, hi) => { g.fillStyle = col; g.fillRect(x, base - bh, bw, bh); g.fillStyle = hi; g.fillRect(x, base - bh, bw, 1); g.fillRect(x, base - bh, 1, bh); };
+  const dome = (x, base, r, col, hi) => { g.fillStyle = col; g.beginPath(); g.arc(x, base, r, Math.PI, 0); g.fill(); g.fillStyle = hi; g.fillRect(Math.round(x - r * .5), Math.round(base - r - 1), Math.max(1, Math.round(r * .6)), 1); g.fillRect(x, Math.round(base - r - 5), 1, 5); g.fillRect(x - 1, Math.round(base - r - 3), 3, 1); };
+  const rows = [[HZ + 18, .7, '#d8a468', '#ffe7a8'], [HZ + 52, 1, '#b57c4c', '#ffd88c'], [HZ + 100, 1.5, '#8a5a3c', '#f2c070']];
+  rows.forEach(([base, sc, col, hi], ri) => {
+    for (let x = -10; x < W; x += 6 + Math.floor(rnd() * 12 * sc)) {
+      const near = Math.abs(x - rx(base)) < 22 + ri * 16;   // keep the river free
+      if (near) continue; const bw = Math.round((4 + rnd() * 9) * sc), bh = Math.round((6 + rnd() * 20) * sc);
+      tower(x, base, bw, bh, col, hi);
+      if (rnd() < .3) dome(Math.round(x + bw / 2), base - bh, Math.max(2, Math.round(bw / 2)), col, hi);
+      else if (rnd() < .3) { g.fillStyle = hi; g.fillRect(x + (bw >> 1), base - bh - Math.round(6 * sc), 1, Math.round(6 * sc)); }
+      g.fillStyle = '#ffe9a0'; for (let wv = 0; wv < 2 + sc * 2; wv++) g.fillRect(x + 1 + Math.floor(rnd() * Math.max(1, bw - 2)), base - 2 - Math.floor(rnd() * bh * .8), 1, 1);   // windows catching the sun
+    }
+    g.fillStyle = 'rgba(255,214,140,.16)'; g.fillRect(0, base - 12, W, 12);          // haze between the rows
+  });
+  dome(96, HZ + 52, 12, '#e6b25c', '#fff0b0'); dome(470, HZ + 52, 15, '#e6b25c', '#fff0b0');   // two great domes, shining
+  range(H - 26, 14, 5.2, 3, '#4a3028', H);                                          // the dark rock of the cliff, below
+  g.fillStyle = 'rgba(255,200,120,.12)'; g.fillRect(0, H - 60, W, 6);
+  return (_vista = cv);
+}
 MAPS.wild40 = () => {
   const w = 40, h = 22, m = SB(w, h, 'wild40'), rn = m.rn;
   m.rect('`', 0, 0, w, h);   // sky all around: this is a mountain top
@@ -251,7 +311,7 @@ MAPS.wild40 = () => {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (m.g[y][x] !== '`' && m.g[y][x] !== '´') continue; let near = false; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const c = m.get(x + dx, y + dy); if (c && c !== '`' && c !== '´' && c !== '^') near = true; } if (near) edge.push([x, y]); }
   edge.forEach(([x, y]) => { m.g[y][x] = '^'; });
   for (let i = 0; i < 26; i++) { const x = 2 + Math.floor(rn() * 36), y = 2 + Math.floor(rn() * 18); if (x > 9 && (m.g[y][x] === 's' || m.g[y][x] === 'g')) m.g[y][x] = rn() < .7 ? 'O' : 'x'; }
-  return { id: 'wild40', shaped: true, name: L('Day 40 — The Pinnacle', 'Jour 40 — Le sommet'), w, h, g: m.g, music: 'dark', fixed: [[0, 0, w, h]],
+  return { id: 'wild40', shaped: true, name: L('Day 40 — The Pinnacle', 'Jour 40 — Le sommet'), w, h, g: m.g, music: 'dark', fixed: [[0, 0, w, h]], bg: vistaBg(),
     npcs: [],
     trig: [exitTrig(0, 15, 2, 3, 'wild30', 31, 7, 'left'), dayTrig(40, 4, 4, 14), { id: 'day40', x: 27, y: 6, w: 1, h: 8, repeat: true, if: () => G.flags.edgeDone && !G.flags.bossDone, run: satanScene }] };
 };
