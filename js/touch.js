@@ -45,14 +45,21 @@
   document.body.appendChild(root);
   // `on` is the player's choice for gameplay. The pad is always shown on the title screen and in the options
   // window, so a phone can still navigate the menus (and switch the option back on) whatever the choice is.
-  let enabled = want;
-  let saved = null; try { saved = localStorage.getItem('theway_touch'); } catch (e) {}
-  if (saved === '1') enabled = true; else if (saved === '0') enabled = false;
-  window.TouchUI = { get on() { return enabled; }, toggle() { enabled = !enabled; try { localStorage.setItem('theway_touch', enabled ? '1' : '0'); } catch (e) {} } };
+  // mode: 'keyboard' | 'touch' | 'pad' (controller). Saved in localStorage; old theway_touch values are migrated.
+  const MODES = ['keyboard', 'touch', 'pad'];
+  let mode = want ? 'touch' : 'keyboard';
+  try {
+    const m = localStorage.getItem('theway_controls'), old = localStorage.getItem('theway_touch');
+    if (MODES.includes(m)) mode = m; else if (old === '1') mode = 'touch'; else if (old === '0') mode = 'keyboard';
+  } catch (e) {}
+  window.TouchUI = {
+    get mode() { return mode; }, get on() { return mode === 'touch'; },
+    cycle() { mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length]; try { localStorage.setItem('theway_controls', mode); } catch (e) {} }
+  };
   const sync = () => {
     const top = window.Game && Game.stack[Game.stack.length - 1];
     const menu = !!top && (top instanceof Title || top instanceof Options);
-    const show = enabled || (menu && want);
+    const show = mode === 'touch' || (menu && want);
     const d = show ? '' : 'none'; if (root.style.display !== d) root.style.display = d;
     requestAnimationFrame(sync);
   };

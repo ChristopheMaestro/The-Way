@@ -60,6 +60,32 @@ const Input = {
     addEventListener('keyup', e => { const k = keyOf(e); if (k) this.down[k] = false; });
     addEventListener('blur', () => { this.down = {}; });
     addEventListener('pointerdown', () => Sound.unlock());
+    const poll = () => { this.pollPad(); requestAnimationFrame(poll); };
+    poll();
+  },
+  // Gamepad: standard mapping (A = ok, B = cancel, Start/Y = menu, d-pad or left stick = move). Only read when the
+  // control mode is "pad"; the keyboard always works.
+  padPrev: {},
+  pollPad() {
+    const cur = {};
+    if (window.TouchUI && TouchUI.mode === 'pad' && navigator.getGamepads) {
+      for (const p of navigator.getGamepads()) {
+        if (!p) continue;
+        const b = i => !!(p.buttons[i] && p.buttons[i].pressed), ax = p.axes[0] || 0, ay = p.axes[1] || 0;
+        if (b(0) || b(2)) cur.ok = true;
+        if (b(1)) cur.cancel = true;
+        if (b(9) || b(3) || b(8)) cur.menu = true;
+        if (b(12) || ay < -0.5) cur.up = true;
+        if (b(13) || ay > 0.5) cur.down = true;
+        if (b(14) || ax < -0.5) cur.left = true;
+        if (b(15) || ax > 0.5) cur.right = true;
+      }
+    }
+    for (const k of new Set([...Object.keys(cur), ...Object.keys(this.padPrev)])) {
+      if (cur[k] && !this.padPrev[k]) { if (!this.down[k]) this.hit[k] = true; this.down[k] = true; Sound.unlock(); }
+      else if (!cur[k] && this.padPrev[k]) this.down[k] = false;
+    }
+    this.padPrev = cur;
   },
   pressed(k) { return !!this.hit[k]; },
   held(k) { return !!this.down[k]; },

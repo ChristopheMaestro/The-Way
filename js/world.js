@@ -270,7 +270,7 @@ class Options {
   rows() {
     const r = [{ id: 'lang', t: L('Language: ' + (lang === 'fr' ? 'Français' : 'English'), 'Langue : ' + (lang === 'fr' ? 'Français' : 'English')) }, { id: 'snd', t: L('Sound: ' + (Sound.muted ? 'OFF' : 'ON'), 'Son : ' + (Sound.muted ? 'NON' : 'OUI')) }, { id: 'dbg', t: L('Debug mode: ' + (Debug.on ? 'ON' : 'OFF'), 'Mode debug : ' + (Debug.on ? 'OUI' : 'NON')) }];
     if (Debug.on) r.push({ id: 'nofight', t: L('No fights (debug): ' + (Debug.noFights ? 'ON' : 'OFF'), 'Sans combats (debug) : ' + (Debug.noFights ? 'OUI' : 'NON')) });
-    if (window.TouchUI) r.push({ id: 'touch', t: L('Touch controls: ' + (TouchUI.on ? 'ON' : 'OFF'), 'Commandes tactiles : ' + (TouchUI.on ? 'OUI' : 'NON')) });
+    if (window.TouchUI) { const m = TouchUI.mode; r.push({ id: 'touch', t: L('Controls: ' + { keyboard: 'Keyboard', touch: 'Touch', pad: 'Controller' }[m], 'Commandes : ' + { keyboard: 'Clavier', touch: 'Tactile', pad: 'Manette' }[m]) }); }
     if (this.intro) r.push({ id: 'intro', t: L('Replay the intro', 'Revoir l’introduction') });
     r.push({ id: 'back', t: L('Back', 'Retour') }); return r;
   }
@@ -284,7 +284,7 @@ class Options {
     else if (id === 'snd' && (ok || lr)) { Sound.toggle(); Sound.sfx('ok'); }
     else if (id === 'dbg' && (ok || lr)) { Debug.toggle(); Sound.sfx('ok'); this.i = Math.min(this.i, this.rows().length - 1); }
     else if (id === 'nofight' && (ok || lr)) { Debug.toggleNoFights(); Sound.sfx('ok'); }
-    else if (id === 'touch' && (ok || lr)) { TouchUI.toggle(); Sound.sfx('ok'); }
+    else if (id === 'touch' && (ok || lr)) { TouchUI.cycle(); Sound.sfx('ok'); }
     else if (id === 'intro' && ok) { Sound.sfx('ok'); Game.push(new Intro()); }
     else if (id === 'back' && ok) Game.pop(this);
   }
